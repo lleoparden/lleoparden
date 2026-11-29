@@ -21,7 +21,7 @@ I focus on production-ready software: clear architecture, tested backends, respo
 - Software Development Intern at Orange Business — Network Software Factory team (Jul-Oct 2025 and Jul-Aug 2026)
 - Freelance Web Developer — React, Python, FastAPI
 - Contributor to [Odysseus](https://github.com/odysseus-dev/odysseus) — open-source self-hosted AI workspace (merged PRs)
-- Graduation project: WAQI — anti-scam application (React Native, Supabase)
+- Graduation project: [WAQI](https://github.com/waqi-app) — anti-scam application (React Native, Supabase)
 
 ## Featured Projects
 
