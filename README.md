@@ -79,9 +79,7 @@ Full project details: [lleoparden.github.io/lleoparden](https://lleoparden.githu
 
 ![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=lleoparden&layout=compact&theme=github_dark&hide_border=true)
 
-![Trophies](https://github-profile-trophy.vercel.app/?username=lleoparden&theme=onedark&no-frame=true&row=1&column=6)
-
-![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=lleoparden&theme=github-compact&hide_border=true)
+![Contribution Chart](https://ghchart.rshah.org/lleoparden)
 
 ## Achievements
 
