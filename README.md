@@ -4,8 +4,7 @@ Full-Stack Developer | Computer Science, Ain Shams University (Class of 2027)
 
 [![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=2F81F7&center=true&vCenter=true&width=500&lines=Full-Stack+Developer;React+%7C+Python+%7C+FastAPI;Local+AI+and+RAG+Systems;Clean+Architecture+%7C+Production+Focus)](https://git.io/typing-svg)
 
-[![Profile Views](https://komarev.com/ghpvc/?username=lleoparden&style=flat-square&color=blue)](https://github.com/lleoparden)
-[![Followers](https://img.shields.io/github/followers/lleoparden?style=flat-square&logo=github&logoColor=white)](https://github.com/lleoparden?tab=followers)
+
 [![Portfolio](https://img.shields.io/badge/Portfolio-lleoparden.github.io-blue?style=flat-square&logo=google-chrome&logoColor=white)](https://lleoparden.github.io/lleoparden/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-mostafa--eid06-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mostafa-eid06/)
 [![Email](https://img.shields.io/badge/Email-most.eid.31@gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:most.eid.31@gmail.com)
@@ -37,12 +36,10 @@ I focus on production-ready software: clear architecture, tested backends, respo
 | [Vectr](https://github.com/lleoparden/vectr) | Desktop vector illustration app where every layer compiles to readable React + Tailwind | Electron, React 19, TypeScript, CanvasKit/Skia, Tailwind | v0.5.6 |
 | [Naqsh](https://github.com/lleoparden/naqsh) | Arabic-first visual localizer: images to editable, translated, RTL-typeset layers. Meta Global AI Hackathon entry | React, Vite, TypeScript, Python, FastAPI | Complete |
 | [Local RAG System](https://github.com/lleoparden/RAG-NLP-project) | Private document Q and A with retrieval, embeddings and local inference | FastAPI, ChromaDB, Ollama, Docker | Complete |
-| [Olympus](https://github.com/lleoparden/olympus) | Self-hosted local AI stack on a single GPU with orchestrated agent modules | Python, JavaScript, Ollama, Docker | Ongoing |
 | [Job Application Tracking System](https://github.com/lleoparden/job-tracker) | Job tracking across web, mobile and browser extension | React, Vite, FastAPI, Firebase | In progress |
 | [SONiC-GUI](https://github.com/omaaartamer/SONiC-GUI-Backend) | AI-assisted network switch management built during Orange NSF internship | React, FastAPI, Redis, WebSockets, Gemini API, LangChain | Complete |
 | [Kotlin Chat Application](https://github.com/lleoparden/Chat_Application) | Native Android realtime chat | Kotlin, Android, Firebase | Complete |
 | [OOP Chess](https://github.com/lleoparden/oop-chess) | Full chess implementation with OOP design | Java, JavaFX | Complete |
-| [FOS Educational OS](https://github.com/lleoparden/FOS_TEMPLATE) | Kernel development coursework | C | Complete |
 
 Full project details: [lleoparden.github.io/lleoparden](https://lleoparden.github.io/lleoparden/)
 
