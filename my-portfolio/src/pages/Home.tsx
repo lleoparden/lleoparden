@@ -1,32 +1,74 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { animate, useInView } from 'framer-motion';
 import Reveal from '../components/Reveal';
 import { education, openSource, profile } from '../content';
 import { sendMessage, useContent } from '../lib/content';
 import { supabase } from '../lib/supabase';
 
+function CountUp({ to }: { to: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    const c = animate(0, to, { duration: 1.4, ease: 'easeOut', onUpdate: (v) => setN(Math.round(v)) });
+    return () => c.stop();
+  }, [inView, to]);
+  return <span ref={ref}>{n}</span>;
+}
+
+// Lets a card's radial highlight follow the pointer (CSS reads --mx and --my).
+function spot(e: React.PointerEvent<HTMLElement>) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+}
+
 function Hero() {
+  const { projects } = useContent();
+  const stats = [
+    { n: 52, l: 'merged pull requests on TrustFlow' },
+    { n: projects.length, l: 'projects built' },
+    { n: 3, l: 'merged PRs in Odysseus' },
+    { n: 2, l: 'internships at Orange Business' },
+  ];
   return (
     <section className="hero" aria-label="Introduction">
       <div className="hero-copy">
         <p className="tag">{profile.title} · New Cairo, Egypt</p>
-        <h1 className="hero-h">Building AI and backend products, end to end.</h1>
+        <h1 className="hero-h">
+          Building <em>AI and backend</em> products, end to end.
+        </h1>
         <p className="hero-sub">{profile.summary}</p>
         <div className="actions">
           <a className="btn btn--primary" href="#work">View projects</a>
           <a className="btn btn--secondary" href={profile.resume}>Download CV</a>
         </div>
       </div>
-      <aside className="facts" aria-label="At a glance">
-        <h2 className="facts-h">At a glance</h2>
-        <dl>
-          <div><dt>TrustFlow</dt><dd>Co-owner, 52 merged pull requests</dd></div>
-          <div><dt>Orange Business</dt><dd>Internships, 2025 and 2026</dd></div>
-          <div><dt>Odysseus</dt><dd>3 merged open-source pull requests</dd></div>
-          <div><dt>Ain Shams University</dt><dd>BSc Computer Science, 2027</dd></div>
-        </dl>
+      <aside className="stats-wrap" aria-label="At a glance">
+        <ul className="stats">
+          {stats.map((s) => (
+            <li key={s.l} onPointerMove={spot}>
+              <strong><CountUp to={s.n} /></strong>
+              <span>{s.l}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="stats-foot">Ain Shams University, BSc Computer Science, 2027</p>
       </aside>
     </section>
+  );
+}
+
+function Ticker() {
+  const { skills } = useContent();
+  const items = skills.flatMap((g) => g.items);
+  const row = items.map((t) => <span key={t}>{t}</span>);
+  return (
+    <div className="ticker" aria-hidden="true">
+      <div className="ticker-track">{row}{row}</div>
+    </div>
   );
 }
 
@@ -35,6 +77,7 @@ function Works() {
   return (
     <section id="work" className="section">
       <div className="section-head">
+        <p className="eyebrow">01</p>
         <h2 className="h2">Projects</h2>
         <p className="lead">Things I built, from hackathon entries to apps I still maintain.</p>
       </div>
@@ -42,7 +85,14 @@ function Works() {
         {projects.map((p, i) => (
           <li key={p.slug}>
             <Reveal delay={(i % 2) * 0.05}>
-              <Link className="card" to={`/work/${p.slug}`}>
+              <Link className="card" to={`/work/${p.slug}`} onPointerMove={spot}>
+                <span
+                  className="card-art"
+                  aria-hidden="true"
+                  style={{ '--a': `${25 + i * 53}deg`, '--x': `${15 + ((i * 29) % 70)}%` } as React.CSSProperties}
+                >
+                  <span className="card-art-t">{p.title}</span>
+                </span>
                 <span className="card-top">
                   <span className="mono">{p.year}</span>
                   <span className="card-arrow" aria-hidden="true">→</span>
@@ -68,6 +118,7 @@ function Experience() {
   return (
     <section id="experience" className="section">
       <div className="section-head">
+        <p className="eyebrow">02</p>
         <h2 className="h2">Experience</h2>
       </div>
       <ol className="timeline">
@@ -102,6 +153,7 @@ function OpenSource() {
   return (
     <section className="section">
       <div className="section-head">
+        <p className="eyebrow">03</p>
         <h2 className="h2">Open source</h2>
         <p className="lead">
           <a className="link" href={openSource.href}>{openSource.project}</a>, {openSource.period}. {openSource.note}
@@ -126,6 +178,7 @@ function Stack() {
   return (
     <section id="stack" className="section">
       <div className="section-head">
+        <p className="eyebrow">04</p>
         <h2 className="h2">Stack</h2>
       </div>
       <div className="stack-grid">
@@ -166,6 +219,7 @@ function Contact() {
     <section id="contact" className="section">
       <div className="contact">
         <div>
+          <p className="eyebrow">05</p>
           <h2 className="h2">Contact</h2>
           <p className="lead">Email is the quickest way to reach me.</p>
           <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -199,6 +253,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Ticker />
       <Works />
       <Experience />
       <OpenSource />
