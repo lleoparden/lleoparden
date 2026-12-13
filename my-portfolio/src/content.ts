@@ -19,7 +19,7 @@ export type SiteContent = { projects: Project[]; experience: Experience[]; skill
 export const projectImages: Record<string, { src: string; real: boolean }> = {
   naqsh: { src: '/projects/naqsh.jpg', real: true },
   vectr: { src: '/projects/vectr.png', real: true },
-  waqi: { src: '/projects/waqi.png', real: true },
+  waqi: { src: '/projects/waqi.svg', real: false },
   trustflow: { src: '/projects/trustflow.svg', real: false },
   'sonic-gui': { src: '/projects/sonic-gui.svg', real: false },
   'local-rag': { src: '/projects/local-rag.svg', real: false },

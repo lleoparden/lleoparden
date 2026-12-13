@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Link, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { motion, MotionConfig, useScroll, useSpring } from 'framer-motion';
 import { Cursor, Preloader } from './fx/kit';
+import { Scramble } from './fx/more';
 import './fx/fx.css';
 import About from './pages/About';
 import Contact from './pages/Contact';
@@ -53,7 +54,7 @@ function Layout() {
               {links.map(([to, label]) => (
                 <li key={to}>
                   <NavLink to={to} className={({ isActive }) => (isActive || (to === '/projects' && pathname.startsWith('/work')) ? 'is-active' : '')}>
-                    {label}
+                    <Scramble text={label} />
                   </NavLink>
                 </li>
               ))}

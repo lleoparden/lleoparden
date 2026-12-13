@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="WAQI: five channels feed one engine that gives one verdict">
+<defs>
+<radialGradient id="g" cx="55%" cy="45%" r="65%"><stop offset="0" stop-color="#a94a4a" stop-opacity=".38"/><stop offset="1" stop-color="#131317" stop-opacity="0"/></radialGradient>
+<radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ea8c8c"/><stop offset="1" stop-color="#a94a4a"/></radialGradient>
+</defs>
+<rect width="1200" height="630" fill="#131317"/>
+<rect width="1200" height="630" fill="url(#g)"/>
+<g font-family="ui-monospace,monospace" font-size="17">
+<g fill="none" stroke="#ea8c8c" stroke-width="2" opacity=".55">
+<path d="M330 135 C 440 135 450 315 545 315"/>
+<path d="M330 225 C 440 225 450 315 545 315"/>
+<path d="M330 315 L 545 315"/>
+<path d="M330 405 C 440 405 450 315 545 315"/>
+<path d="M330 495 C 440 495 450 315 545 315"/>
+<path d="M655 315 L 770 315" stroke="#f4efe6" stroke-dasharray="6 8"/>
+</g>
+<g>
+<rect x="90" y="105" width="240" height="60" rx="14" fill="#1c1c21" stroke="#34343c"/>
+<path d="M118 124 q-6 14 6 24 q8 6 14 0 l-5 -6 q-4 3 -8 -2 q-5 -7 0 -10 l-5 -7 z" fill="#ea8c8c"/>
+<text x="156" y="141" fill="#f4efe6">Call</text>
+<rect x="90" y="195" width="240" height="60" rx="14" fill="#1c1c21" stroke="#34343c"/>
+<rect x="112" y="212" width="30" height="22" rx="6" fill="none" stroke="#ea8c8c" stroke-width="3"/><path d="M118 234 l-4 9 l12 -9" fill="#ea8c8c"/>
+<text x="156" y="231" fill="#f4efe6">Message</text>
+<rect x="90" y="285" width="240" height="60" rx="14" fill="#1c1c21" stroke="#a94a4a"/>
+<path d="M114 322 l10 -10 m-4 -6 l6 -6 a7 7 0 0 1 10 10 l-6 6 m-14 0 l-6 6 a7 7 0 0 0 10 10 l6 -6" fill="none" stroke="#ea8c8c" stroke-width="3" stroke-linecap="round"/>
+<text x="156" y="321" fill="#f4efe6">Link</text>
+<rect x="90" y="375" width="240" height="60" rx="14" fill="#1c1c21" stroke="#34343c"/>
+<rect x="112" y="392" width="12" height="12" fill="#ea8c8c"/><rect x="130" y="392" width="12" height="12" fill="#ea8c8c"/><rect x="112" y="410" width="12" height="12" fill="#ea8c8c"/><rect x="132" y="412" width="8" height="8" fill="#f4efe6"/>
+<text x="156" y="411" fill="#f4efe6">QR code</text>
+<rect x="90" y="465" width="240" height="60" rx="14" fill="#1c1c21" stroke="#34343c"/>
+<path d="M114 480 h26 v30 l-5 -4 l-4 4 l-4 -4 l-4 4 l-4 -4 l-5 4 z" fill="none" stroke="#ea8c8c" stroke-width="3" stroke-linejoin="round"/>
+<text x="156" y="501" fill="#f4efe6">Payment receipt</text>
+</g>
+<circle cx="600" cy="315" r="92" fill="none" stroke="#a94a4a" stroke-opacity=".35" stroke-width="2"/>
+<circle cx="600" cy="315" r="70" fill="none" stroke="#ea8c8c" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 10"/>
+<circle cx="600" cy="315" r="52" fill="url(#core)"/>
+<text x="600" y="310" fill="#fff" font-size="16" text-anchor="middle">fuse</text>
+<text x="600" y="331" fill="#fff" font-size="13" text-anchor="middle" opacity=".8">XGBoost+SHAP</text>
+<rect x="770" y="170" width="350" height="290" rx="18" fill="#1c1c21" stroke="#34343c"/>
+<text x="796" y="212" fill="#948f97">One verdict</text>
+<text x="796" y="268" fill="#ea8c8c" font-family="system-ui,sans-serif" font-size="46" font-weight="700">High risk</text>
+<rect x="796" y="292" width="298" height="12" rx="6" fill="#34343c"/>
+<rect x="796" y="292" width="250" height="12" rx="6" fill="#a94a4a"/>
+<text x="796" y="338" fill="#f4efe6">Edited payment screenshot</text>
+<rect x="796" y="362" width="268" height="9" rx="4.5" fill="#948f97" opacity=".55"/>
+<rect x="796" y="384" width="220" height="9" rx="4.5" fill="#948f97" opacity=".55"/>
+<rect x="796" y="406" width="180" height="9" rx="4.5" fill="#948f97" opacity=".35"/>
+</g>
+</svg>
