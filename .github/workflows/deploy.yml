@@ -1,8 +1,11 @@
-name: Deploy to GitHub Pages
+name: CI
+
+# The site is hosted on Vercel (https://lleoparden.vercel.app), which builds and deploys on its own.
+# This workflow only checks that every push and pull request still lints, tests and builds.
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, redesign-v2 ]
   pull_request:
     branches: [ main ]
 
@@ -39,37 +42,3 @@ jobs:
 
       - name: Build
         run: npm run build
-
-  deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: validate
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
-    defaults:
-      run:
-        working-directory: my-portfolio
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: my-portfolio/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./my-portfolio/dist
