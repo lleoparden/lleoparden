@@ -27,3 +27,5 @@ dist-ssr
 .claude/
 dist
 .vercel
+supabase/.db-password
+.env.local
