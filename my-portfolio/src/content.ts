@@ -1,0 +1,180 @@
+// Source of truth when Supabase is not connected; the admin dashboard overrides it per key.
+export type Link = { label: string; href: string };
+export type Project = {
+  slug: string;
+  title: string;
+  year: string;
+  status: string;
+  stack: string[];
+  summary: string;
+  bullets: string[];
+  links: Link[];
+};
+export type Experience = { org: string; role: string; period: string; place: string; points: string[]; href: string };
+export type SkillGroup = { label: string; items: string[] };
+export type SiteContent = { projects: Project[]; experience: Experience[]; skills: SkillGroup[] };
+
+export const profile = {
+  name: 'Mostafa Eid',
+  title: 'Full-Stack Developer',
+  tagline: 'Full-stack developer building AI and backend products from Cairo.',
+  email: 'most.eid.31@gmail.com',
+  github: 'https://github.com/lleoparden',
+  linkedin: 'https://www.linkedin.com/in/mostafa-eid06',
+  resume: '/resume.pdf',
+  summary:
+    'Final-year Computer Science student at Ain Shams University. I build React and TypeScript interfaces, Python APIs and AI applications, with hands-on work in real-time systems, local RAG and open source.',
+};
+
+export const projects: Project[] = [
+  {
+    slug: 'naqsh',
+    title: 'Naqsh',
+    year: '2026',
+    status: 'Built solo for the Meta Global AI Developer Hackathon',
+    stack: ['React', 'TypeScript', 'FastAPI'],
+    summary:
+      'Arabic-first visual localization: an image goes in, editable right-to-left Arabic layers come out.',
+    bullets: [
+      'End-to-end pipeline that segments image text, translates it into Arabic, removes the original lettering and re-typesets it right-to-left.',
+      'Layer editor with PNG, layered SVG and ZIP exports.',
+      'Per-stage latency and cost receipts, plus clearly labelled recorded-run replay for demonstrations.',
+    ],
+    links: [
+      { label: 'Source', href: 'https://github.com/lleoparden/naqsh' },
+      { label: 'Demo video', href: 'https://youtu.be/TA6mRnYT-qc' },
+    ],
+  },
+  {
+    slug: 'vectr',
+    title: 'Vectr',
+    year: '2026',
+    status: 'In development, v0.5.6 released',
+    stack: ['Electron', 'React', 'TypeScript', 'CanvasKit/Skia'],
+    summary:
+      'A desktop vector illustration app with layered documents, drawing tools, transforms, gradients, artboards and persistent guides.',
+    bullets: [
+      'Command-based undo/redo with exact inverses and gesture transactions.',
+      'TrueType glyph-to-path conversion for editable text outlines.',
+      'Every action is one validated command; tools are state machines.',
+    ],
+    links: [
+      { label: 'Source', href: 'https://github.com/lleoparden/vectr' },
+      { label: 'Site', href: 'https://lleoparden.github.io/vectr/' },
+    ],
+  },
+  {
+    slug: 'waqi-qr',
+    title: 'WAQI-QR',
+    year: '2026-27',
+    status: 'In progress',
+    stack: ['React Native', 'Supabase', 'JavaScript'],
+    summary:
+      'An anti-scam platform for the Egyptian market, built as a capstone with a six-person team, plus a QR awareness campaign I built to support it.',
+    bullets: [
+      'Campaign site with scan tracking, simulated scam messages and a spot-the-scam game.',
+      'Admin dashboard for the campaign.',
+    ],
+    links: [
+      { label: 'Source', href: 'https://github.com/lleoparden/WAQI-QR' },
+      { label: 'Live campaign', href: 'https://lleoparden.github.io/WAQI-QR/' },
+    ],
+  },
+  {
+    slug: 'trustflow',
+    title: 'TrustFlow',
+    year: 'Ongoing',
+    status: 'Live product, co-owned',
+    stack: ['React Native', 'Expo', 'TypeScript', 'Supabase/PostgreSQL'],
+    summary:
+      'A cross-platform task and pipeline management product with real-time updates and company-scoped permissions. I co-own it and build it end to end.',
+    bullets: [
+      '52 merged pull requests across task workflows, portfolio screens, navigation, filters, file-hub views and role/team registries.',
+      'Reusable selection controls and shared list layouts.',
+      'Hold-to-confirm safeguards for destructive actions; fixes for task-selection overlap and profile-loading failures.',
+    ],
+    links: [{ label: 'Live', href: 'https://portal.trustedgellc.com' }],
+  },
+  {
+    slug: 'sonic-gui',
+    title: 'SONiC-GUI',
+    year: '2025',
+    status: 'Delivered',
+    stack: ['React', 'FastAPI', 'Redis', 'WebSockets', 'Docker'],
+    summary: 'An AI-assisted network management interface for SONiC switches.',
+    bullets: [
+      'Real-time monitoring and VLAN/port CRUD over Redis and WebSockets.',
+      'SSH and JWT authentication, plus a Gemini chatbot.',
+      'Docker and GitHub Actions for delivery.',
+    ],
+    links: [{ label: 'Backend source', href: 'https://github.com/omaaartamer/SONiC-GUI-Backend' }],
+  },
+  {
+    slug: 'local-rag',
+    title: 'Local RAG System',
+    year: '2026',
+    status: 'NLP final project, complete',
+    stack: ['FastAPI', 'ChromaDB', 'Ollama', 'sentence-transformers', 'Docker'],
+    summary: 'A containerized document question-answering system that runs entirely on local models.',
+    bullets: [
+      'PDF and DOCX ingestion, chunking, embeddings and retrieval.',
+      'Answers generated by a local LLM through Ollama behind a FastAPI query API.',
+    ],
+    links: [{ label: 'Source', href: 'https://github.com/lleoparden/RAG-NLP-project' }],
+  },
+];
+
+export const experience: Experience[] = [
+  {
+    org: 'TrustFlow',
+    role: 'Co-owner and Full-Stack Developer',
+    period: 'Ongoing',
+    place: 'Product',
+    href: 'https://portal.trustedgellc.com',
+    points: ['52 merged pull requests on a cross-platform task and pipeline product.'],
+  },
+  {
+    org: 'Orange Business',
+    role: 'Software Development Intern',
+    period: 'Jul to Oct 2025, Jul to Aug 2026',
+    place: 'Network Software Factory, Cairo',
+    href: '',
+    points: ['Network-oriented software across two internship stints.'],
+  },
+  {
+    org: 'EFG Holding (EFG Hermes)',
+    role: 'IT Job Shadowing',
+    period: 'Aug 2024',
+    place: 'Cairo',
+    href: '',
+    points: ['Fintech and investment-banking operations; technical Q&A with industry professionals.'],
+  },
+];
+
+export const skills: SkillGroup[] = [
+  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'Java', 'Kotlin', 'C/C++', 'C#'] },
+  { label: 'Frontend', items: ['React', 'React Native', 'Expo', 'HTML/CSS', 'Tailwind CSS', 'Vite', 'Electron'] },
+  { label: 'Backend and data', items: ['FastAPI', 'REST APIs', 'WebSockets', 'JWT', 'Supabase/PostgreSQL', 'Firebase', 'Redis'] },
+  { label: 'AI and tooling', items: ['RAG', 'ChromaDB', 'Ollama', 'sentence-transformers', 'LangChain', 'Docker', 'Git', 'GitHub Actions'] },
+];
+
+export const openSource = {
+  project: 'Odysseus',
+  href: 'https://github.com/odysseus-dev/odysseus',
+  period: 'Jun 2026',
+  prs: [
+    { n: 1175, what: 'Last-message recall in the chat composer' },
+    { n: 3495, what: 'Duplicate fullscreen-snap fix' },
+    { n: 4662, what: 'Protection from session deletion while renaming' },
+  ],
+  note: 'Three merged JavaScript pull requests, with composer regression tests.',
+};
+
+export const education = {
+  school: 'Ain Shams University',
+  degree: 'BSc Computer Science, Faculty of Computer and Information Sciences',
+  period: '2023 to 2027 (expected)',
+  achievement: 'Ranked 68th in the ECPC (Egyptian Collegiate Programming Contest) qualification round.',
+};
+
+export const fallback: SiteContent = { projects, experience, skills };
