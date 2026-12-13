@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
+import Lenis from 'lenis';
+import Cursor from './components/Cursor';
 import Home from './pages/Home';
 import Work from './pages/Work';
 import { profile } from './content';
@@ -26,11 +28,24 @@ function Progress() {
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const lenis = new Lenis();
+    let id = requestAnimationFrame(function raf(t) {
+      lenis.raf(t);
+      id = requestAnimationFrame(raf);
+    });
+    return () => {
+      cancelAnimationFrame(id);
+      lenis.destroy();
+    };
+  }, []);
   return (
-    <>
+    <div className="site">
+      <Cursor />
       <Progress />
       <header className="nav">
-        <div className="container">
+        <div className="nav-in">
           <Link to="/" className="nav-mark">{profile.name}</Link>
           <nav aria-label="Primary">
             <ul>
@@ -44,20 +59,18 @@ function Shell({ children }: { children: React.ReactNode }) {
       </header>
       <main id="top">{children}</main>
       <footer className="footer">
-        <div className="container">
-          <span>{profile.name}, New Cairo, Egypt</span>
-          <span>Set in Bodoni Moda and Geist. Built with React and Vite.</span>
-        </div>
+        <span>{profile.name}, New Cairo, Egypt</span>
+        <span>Set in Syne and Space Grotesk. React, Three.js, Vite.</span>
       </footer>
-    </>
+    </div>
   );
 }
 
 function NotFound() {
   return (
-    <section className="container notfound">
-      <h1>Page not found</h1>
-      <p className="lead" style={{ marginTop: 'var(--space-md)' }}>
+    <section className="notfound">
+      <h1 className="h2">Page not found</h1>
+      <p className="lead">
         That page is not here. <Link className="link" to="/">Back to the front page</Link>.
       </p>
     </section>
