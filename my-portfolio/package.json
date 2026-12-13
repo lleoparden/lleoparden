@@ -3,36 +3,35 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://lleoparden.github.io/lleoparden",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node -e \"require('node:fs').copyFileSync('dist/index.html', 'dist/404.html')\"",
+    "build": "tsc -b && vite build",
     "lint": "eslint .",
     "test": "node --test",
-    "preview": "vite preview",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "preview": "vite preview"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.23",
+    "@astryxdesign/theme-neutral": "^0.7.23",
+    "@stylexjs/stylex": "^0.19.2",
+    "@supabase/supabase-js": "^2.120.0",
     "framer-motion": "^12.23.22",
     "lucide-react": "^0.544.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "react-router-dom": "^7.9.3",
-    "tailwindcss": "^3.4.1"
+    "react-router-dom": "^7.9.3"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.23",
     "@eslint/js": "^9.25.0",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^4.4.1",
-    "autoprefixer": "^10.4.21",
     "eslint": "^9.25.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.19",
     "globals": "^16.0.0",
-    "postcss": "^8.5.4",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.30.1",
     "vite": "^6.3.6"

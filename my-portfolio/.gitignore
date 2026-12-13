@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.hallmark/
+.claude/
+dist
+.vercel
+supabase/.db-password
+.env.local

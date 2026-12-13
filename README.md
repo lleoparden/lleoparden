@@ -5,7 +5,7 @@ Full-Stack Developer | Computer Science, Ain Shams University (Class of 2027)
 [![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=2F81F7&center=true&vCenter=true&width=500&lines=Full-Stack+Developer;React+%7C+Python+%7C+FastAPI;Local+AI+and+RAG+Systems;Clean+Architecture+%7C+Production+Focus)](https://git.io/typing-svg)
 
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-lleoparden.github.io-blue?style=flat-square&logo=google-chrome&logoColor=white)](https://lleoparden.github.io/lleoparden/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-lleoparden.vercel.app-a94a4a?style=flat-square&logo=google-chrome&logoColor=white)](https://lleoparden.vercel.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-mostafa--eid06-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mostafa-eid06/)
 [![Email](https://img.shields.io/badge/Email-most.eid.31@gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:most.eid.31@gmail.com)
 
@@ -41,7 +41,7 @@ I focus on production-ready software: clear architecture, tested backends, respo
 | [Kotlin Chat Application](https://github.com/lleoparden/Chat_Application) | Native Android realtime chat | Kotlin, Android, Firebase | Complete |
 | [OOP Chess](https://github.com/lleoparden/oop-chess) | Full chess implementation with OOP design | Java, JavaFX | Complete |
 
-Full project details: [lleoparden.github.io/lleoparden](https://lleoparden.github.io/lleoparden/)
+Full project details: [lleoparden.vercel.app](https://lleoparden.vercel.app)
 
 ## Experience
 
@@ -87,7 +87,7 @@ Full project details: [lleoparden.github.io/lleoparden](https://lleoparden.githu
 ## Contact
 
 - Email: [most.eid.31@gmail.com](mailto:most.eid.31@gmail.com)
-- Portfolio: [lleoparden.github.io/lleoparden](https://lleoparden.github.io/lleoparden/)
+- Portfolio: [lleoparden.vercel.app](https://lleoparden.vercel.app)
 - LinkedIn: [linkedin.com/in/mostafa-eid06](https://www.linkedin.com/in/mostafa-eid06/)
 - GitHub: [github.com/lleoparden](https://github.com/lleoparden)
 - Location: New Cairo, Cairo, Egypt
