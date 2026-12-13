@@ -26,3 +26,4 @@ dist-ssr
 .hallmark/
 .claude/
 dist
+.vercel
