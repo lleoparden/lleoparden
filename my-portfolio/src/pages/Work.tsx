@@ -13,7 +13,7 @@ export default function Work() {
       <section className="notfound">
         <h1 className="h2">No such project</h1>
         <p className="lead">
-          <Link className="link" to="/#work">See all work</Link>.
+          <Link className="link" to="/projects">See all projects</Link>.
         </p>
       </section>
     );
@@ -23,7 +23,7 @@ export default function Work() {
 
   return (
     <article className="case">
-      <Link className="crumb link" to="/#work">All work</Link>
+      <Link className="crumb link" to="/projects">All projects</Link>
       <h1 className="case-title">{p.title}</h1>
       <p className="case-sum">{p.summary}</p>
       <dl className="case-meta">

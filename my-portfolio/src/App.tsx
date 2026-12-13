@@ -1,8 +1,13 @@
-import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { BrowserRouter, Link, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import Experience from './pages/Experience';
 import Home from './pages/Home';
+import Projects from './pages/Projects';
 import Work from './pages/Work';
+import CommandPalette from './components/CommandPalette';
 import { profile } from './content';
 import { track } from './lib/content';
 
@@ -25,7 +30,16 @@ function Progress() {
   return <motion.div className="progress" style={{ scaleX }} aria-hidden="true" />;
 }
 
-function Shell({ children }: { children: React.ReactNode }) {
+const links = [
+  ['/projects', 'Projects'],
+  ['/experience', 'Experience'],
+  ['/about', 'About'],
+  ['/contact', 'Contact'],
+] as const;
+
+function Layout() {
+  const { pathname } = useLocation();
+  const [signal, setSignal] = useState(0);
   return (
     <div className="site">
       <Progress />
@@ -34,19 +48,33 @@ function Shell({ children }: { children: React.ReactNode }) {
           <Link to="/" className="nav-mark">{profile.name}</Link>
           <nav aria-label="Primary">
             <ul>
-              <li><Link to="/#work">Work</Link></li>
-              <li><Link to="/#experience">Experience</Link></li>
-              <li><Link to="/#stack">Stack</Link></li>
-              <li><Link to="/#contact">Contact</Link></li>
+              {links.map(([to, label]) => (
+                <li key={to}>
+                  <NavLink to={to} className={({ isActive }) => (isActive || (to === '/projects' && pathname.startsWith('/work')) ? 'is-active' : '')}>
+                    {label}
+                  </NavLink>
+                </li>
+              ))}
             </ul>
           </nav>
+          <button className="kbd" onClick={() => setSignal((s) => s + 1)} aria-label="Open the jump-to menu">
+            <span>Search</span> <kbd>Ctrl K</kbd>
+          </button>
         </div>
       </header>
-      <main id="top">{children}</main>
+      <motion.main
+        key={pathname}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
+      >
+        <Outlet />
+      </motion.main>
       <footer className="footer">
         <span>{profile.name}, New Cairo, Egypt</span>
         <span>Built with React, TypeScript and Vite.</span>
       </footer>
+      <CommandPalette openSignal={signal} />
     </div>
   );
 }
@@ -75,9 +103,15 @@ export default function App() {
             </Suspense>
           }
         />
-        <Route path="/" element={<Shell><Home /></Shell>} />
-        <Route path="/work/:slug" element={<Shell><Work /></Shell>} />
-        <Route path="*" element={<Shell><NotFound /></Shell>} />
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/work/:slug" element={<Work />} />
+          <Route path="/experience" element={<Experience />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );

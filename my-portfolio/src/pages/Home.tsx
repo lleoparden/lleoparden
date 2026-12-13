@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { animate, useInView } from 'framer-motion';
+import { animate, motion, useInView } from 'framer-motion';
+import ProjectCard from '../components/ProjectCard';
 import Reveal from '../components/Reveal';
-import { education, openSource, profile } from '../content';
-import { sendMessage, useContent } from '../lib/content';
-import { supabase } from '../lib/supabase';
+import { profile } from '../content';
+import { useContent } from '../lib/content';
+import { spot } from '../lib/spot';
 
 function CountUp({ to }: { to: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -18,12 +19,11 @@ function CountUp({ to }: { to: number }) {
   return <span ref={ref}>{n}</span>;
 }
 
-// Lets a card's radial highlight follow the pointer (CSS reads --mx and --my).
-function spot(e: React.PointerEvent<HTMLElement>) {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
-}
+const rise = (i: number) => ({
+  initial: { opacity: 0, y: 22 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay: 0.1 + i * 0.07, ease: [0.2, 0.7, 0.2, 1] as const },
+});
 
 function Hero() {
   const { projects } = useContent();
@@ -34,19 +34,30 @@ function Hero() {
     { n: 2, l: 'internships at Orange Business' },
   ];
   return (
-    <section className="hero" aria-label="Introduction">
+    <section
+      className="hero"
+      aria-label="Introduction"
+      onPointerMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty('--hx', `${e.clientX - r.left}px`);
+        e.currentTarget.style.setProperty('--hy', `${e.clientY - r.top}px`);
+      }}
+    >
+      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <div className="hero-copy">
-        <p className="tag">{profile.title} · New Cairo, Egypt</p>
+        <motion.p className="tag" {...rise(0)}>{profile.title} · New Cairo, Egypt</motion.p>
         <h1 className="hero-h">
-          Building <em>AI and backend</em> products, end to end.
+          <motion.span {...rise(1)}>Building </motion.span>
+          <motion.em {...rise(2)}>AI and backend</motion.em>
+          <motion.span {...rise(3)}> products, end to end.</motion.span>
         </h1>
-        <p className="hero-sub">{profile.summary}</p>
-        <div className="actions">
-          <a className="btn btn--primary" href="#work">View projects</a>
+        <motion.p className="hero-sub" {...rise(4)}>{profile.summary}</motion.p>
+        <motion.div className="actions" {...rise(5)}>
+          <Link className="btn btn--primary" to="/projects">View projects</Link>
           <a className="btn btn--secondary" href={profile.resume}>Download CV</a>
-        </div>
+        </motion.div>
       </div>
-      <aside className="stats-wrap" aria-label="At a glance">
+      <motion.aside className="stats-wrap" aria-label="At a glance" {...rise(3)}>
         <ul className="stats">
           {stats.map((s) => (
             <li key={s.l} onPointerMove={spot}>
@@ -56,15 +67,14 @@ function Hero() {
           ))}
         </ul>
         <p className="stats-foot">Ain Shams University, BSc Computer Science, 2027</p>
-      </aside>
+      </motion.aside>
     </section>
   );
 }
 
 function Ticker() {
   const { skills } = useContent();
-  const items = skills.flatMap((g) => g.items);
-  const row = items.map((t) => <span key={t}>{t}</span>);
+  const row = skills.flatMap((g) => g.items).map((t) => <span key={t}>{t}</span>);
   return (
     <div className="ticker" aria-hidden="true">
       <div className="ticker-track">{row}{row}</div>
@@ -72,193 +82,66 @@ function Ticker() {
   );
 }
 
-function Works() {
-  const { projects } = useContent();
-  return (
-    <section id="work" className="section">
-      <div className="section-head">
-        <p className="eyebrow">01</p>
-        <h2 className="h2">Projects</h2>
-        <p className="lead">Things I built, from hackathon entries to apps I still maintain.</p>
-      </div>
-      <ul className="cards">
-        {projects.map((p, i) => (
-          <li key={p.slug}>
-            <Reveal delay={(i % 2) * 0.05}>
-              <Link className="card" to={`/work/${p.slug}`} onPointerMove={spot}>
-                <span
-                  className="card-art"
-                  aria-hidden="true"
-                  style={{ '--a': `${25 + i * 53}deg`, '--x': `${15 + ((i * 29) % 70)}%` } as React.CSSProperties}
-                >
-                  <span className="card-art-t">{p.title}</span>
-                </span>
-                <span className="card-top">
-                  <span className="mono">{p.year}</span>
-                  <span className="card-arrow" aria-hidden="true">→</span>
-                </span>
-                <h3 className="card-title">{p.title}</h3>
-                <p className="card-sum">{p.summary}</p>
-                <ul className="chips">
-                  {p.stack.map((s) => (
-                    <li key={s} className="chip">{s}</li>
-                  ))}
-                </ul>
-              </Link>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function Experience() {
-  const { experience } = useContent();
-  return (
-    <section id="experience" className="section">
-      <div className="section-head">
-        <p className="eyebrow">02</p>
-        <h2 className="h2">Experience</h2>
-      </div>
-      <ol className="timeline">
-        {experience.map((x) => (
-          <li key={x.org + x.period}>
-            <Reveal className="tl-row">
-              <span className="mono tl-when">{x.period}</span>
-              <div>
-                <h3 className="tl-org">{x.href ? <a className="link" href={x.href}>{x.org}</a> : x.org}</h3>
-                <p className="tl-role">{x.role}{x.place ? `, ${x.place}` : ''}</p>
-                <p className="tl-pt">{x.points.join(' ')}</p>
-              </div>
-            </Reveal>
-          </li>
-        ))}
-        <li>
-          <Reveal className="tl-row">
-            <span className="mono tl-when">{education.period}</span>
-            <div>
-              <h3 className="tl-org">{education.school}</h3>
-              <p className="tl-role">{education.degree}</p>
-              <p className="tl-pt">{education.achievement}</p>
-            </div>
-          </Reveal>
-        </li>
-      </ol>
-    </section>
-  );
-}
-
-function OpenSource() {
-  return (
-    <section className="section">
-      <div className="section-head">
-        <p className="eyebrow">03</p>
-        <h2 className="h2">Open source</h2>
-        <p className="lead">
-          <a className="link" href={openSource.href}>{openSource.project}</a>, {openSource.period}. {openSource.note}
-        </p>
-      </div>
-      <Reveal>
-        <ul className="prs">
-          {openSource.prs.map((pr) => (
-            <li key={pr.n}>
-              <span className="mono pr-n">#{pr.n}</span>
-              <span>{pr.what}</span>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-    </section>
-  );
-}
-
-function Stack() {
-  const { skills } = useContent();
-  return (
-    <section id="stack" className="section">
-      <div className="section-head">
-        <p className="eyebrow">04</p>
-        <h2 className="h2">Stack</h2>
-      </div>
-      <div className="stack-grid">
-        {skills.map((g, i) => (
-          <Reveal key={g.label} delay={(i % 2) * 0.05}>
-            <div className="panel">
-              <h3 className="panel-h">{g.label}</h3>
-              <ul className="chips">
-                {g.items.map((s) => (
-                  <li key={s} className="chip">{s}</li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const f = new FormData(form);
-    if (f.get('website')) return; // honeypot
-    setState('sending');
-    const ok = await sendMessage({
-      name: String(f.get('name')).slice(0, 120),
-      email: String(f.get('email')).slice(0, 200),
-      body: String(f.get('body')).slice(0, 4000),
-    });
-    setState(ok ? 'sent' : 'error');
-    if (ok) form.reset();
-  }
-  return (
-    <section id="contact" className="section">
-      <div className="contact">
-        <div>
-          <p className="eyebrow">05</p>
-          <h2 className="h2">Contact</h2>
-          <p className="lead">Email is the quickest way to reach me.</p>
-          <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
-          <ul className="links">
-            <li><a className="link" href={profile.github}>GitHub</a></li>
-            <li><a className="link" href={profile.linkedin}>LinkedIn</a></li>
-            <li><a className="link" href={profile.resume}>CV as PDF</a></li>
-          </ul>
-        </div>
-        {supabase && (
-          <form className="form panel" onSubmit={submit}>
-            <label className="field">Name<input name="name" required maxLength={120} autoComplete="name" /></label>
-            <label className="field">Email<input name="email" type="email" required maxLength={200} autoComplete="email" /></label>
-            <label className="field">Message<textarea name="body" required maxLength={4000} /></label>
-            <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-            <div className="actions">
-              <button className="btn btn--primary" disabled={state === 'sending'}>Send message</button>
-              <span className="form-note" role="status">
-                {state === 'sent' && 'Sent. I will reply by email.'}
-                {state === 'error' && 'That did not send. Email me directly instead.'}
-              </span>
-            </div>
-          </form>
-        )}
-      </div>
-    </section>
-  );
-}
-
 export default function Home() {
+  const { projects, experience } = useContent();
   return (
     <>
       <Hero />
       <Ticker />
-      <Works />
-      <Experience />
-      <OpenSource />
-      <Stack />
-      <Contact />
+
+      <section className="section">
+        <div className="section-head row-head">
+          <div>
+            <p className="eyebrow">Selected work</p>
+            <h2 className="h2">Recent projects</h2>
+          </div>
+          <Link className="link" to="/projects">All projects</Link>
+        </div>
+        <ul className="cards">
+          {projects.slice(0, 4).map((p, i) => (
+            <li key={p.slug}><Reveal delay={(i % 2) * 0.05}><ProjectCard p={p} i={i} /></Reveal></li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="section">
+        <div className="section-head row-head">
+          <div>
+            <p className="eyebrow">Experience</p>
+            <h2 className="h2">Where I have worked</h2>
+          </div>
+          <Link className="link" to="/experience">Full timeline</Link>
+        </div>
+        <ul className="mini">
+          {experience.slice(0, 2).map((x) => (
+            <li key={x.org + x.period}>
+              <Reveal>
+                <div className="panel mini-card">
+                  <span className="mono">{x.period}</span>
+                  <h3 className="tl-org">{x.org}</h3>
+                  <p className="tl-role">{x.role}</p>
+                  <p className="tl-pt">{x.points.join(' ')}</p>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="section">
+        <Reveal>
+          <div className="cta">
+            <div>
+              <h2 className="h2">Have something to build?</h2>
+              <p className="lead">Email is the quickest way to reach me.</p>
+            </div>
+            <div className="actions">
+              <Link className="btn btn--primary" to="/contact">Get in touch</Link>
+              <Link className="btn btn--secondary" to="/about">About and stack</Link>
+            </div>
+          </div>
+        </Reveal>
+      </section>
     </>
   );
 }
