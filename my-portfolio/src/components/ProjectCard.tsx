@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import type { Project } from '../content';
+import { projectImages, type Project } from '../content';
 import { spot } from '../lib/spot';
 import { queryWords } from '../lib/search';
 
@@ -23,7 +23,11 @@ export default function ProjectCard({ p, i, q = '', active = [] }: { p: Project;
         aria-hidden="true"
         style={{ '--a': `${25 + i * 53}deg`, '--x': `${15 + ((i * 29) % 70)}%` } as React.CSSProperties}
       >
-        <span className="card-art-t">{p.title}</span>
+        {projectImages[p.slug] ? (
+          <img src={projectImages[p.slug].src} alt="" loading="lazy" />
+        ) : (
+          <span className="card-art-t">{p.title}</span>
+        )}
       </span>
       <span className="card-top">
         <span className="mono">{p.year}</span>

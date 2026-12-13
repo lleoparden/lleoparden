@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import Reveal from '../components/Reveal';
+import { projectImages } from '../content';
 import { useContent } from '../lib/content';
 
 export default function Work() {
@@ -26,6 +27,14 @@ export default function Work() {
       <Link className="crumb link" to="/projects">All projects</Link>
       <h1 className="case-title">{p.title}</h1>
       <p className="case-sum">{p.summary}</p>
+      {projectImages[p.slug] && (
+        <figure className="case-shot">
+          <img src={projectImages[p.slug].src} alt={`${p.title} preview`} />
+          <figcaption>
+            {projectImages[p.slug].real ? 'From the live project site or its demo video.' : 'Illustration of the idea. There is no public screen to capture.'}
+          </figcaption>
+        </figure>
+      )}
       <dl className="case-meta">
         <div><dt>Year</dt><dd className="num">{p.year}</dd></div>
         <div><dt>Status</dt><dd>{p.status}</dd></div>

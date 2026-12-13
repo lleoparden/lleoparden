@@ -173,7 +173,10 @@ kbd { font: 500 0.72rem var(--mono); padding: 2px 6px; border-radius: 5px; backg
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .cards > li { display: flex; }
 .cards > li > div { display: flex; flex: 1; }
-.card-art { position: relative; display: block; height: 7.5rem; margin: -24px -24px 6px; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; background: radial-gradient(circle at var(--x) 130%, rgba(110, 231, 183, 0.55), transparent 55%), linear-gradient(var(--a), #3a30d6, #14132e 70%); }
+.card-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform 0.6s var(--ease); }
+.card:hover .card-art img { transform: scale(1.04); }
+.card-art:has(img)::after { display: none; }
+.card-art { position: relative; display: block; height: 11rem; margin: -24px -24px 6px; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; background: radial-gradient(circle at var(--x) 130%, rgba(110, 231, 183, 0.55), transparent 55%), linear-gradient(var(--a), #3a30d6, #14132e 70%); }
 .card-art::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(#000, transparent); }
 .card-art-t { position: absolute; left: 24px; bottom: 10px; z-index: 1; font: 700 2.6rem/1 var(--display); letter-spacing: -0.03em; color: rgba(255, 255, 255, 0.16); white-space: nowrap; transition: transform 0.5s var(--ease), color 0.3s; }
 .card:hover .card-art-t { transform: translateX(8px); color: rgba(255, 255, 255, 0.3); }
@@ -233,6 +236,9 @@ kbd { font: 500 0.72rem var(--mono); padding: 2px 6px; border-radius: 5px; backg
 .crumb { font: 500 0.85rem var(--mono); }
 .case-title { margin-top: 24px; font: 700 clamp(2.2rem, 5.5vw, 3.6rem)/1.08 var(--display); letter-spacing: -0.02em; }
 .case-sum { margin-top: 16px; font-size: 1.2rem; color: var(--dim); max-width: 52ch; }
+.case-shot { margin: 32px 0 0; }
+.case-shot img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line-2); }
+.case-shot figcaption { margin-top: 8px; font: 500 0.8rem var(--mono); color: var(--dim); }
 .case-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px; margin-top: 36px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .case-meta dt { font: 500 0.8rem var(--mono); color: var(--dim); margin-bottom: 4px; }
 .case-points { margin-top: 36px; display: grid; gap: 12px; counter-reset: pt; }

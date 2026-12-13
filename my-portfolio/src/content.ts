@@ -14,6 +14,17 @@ export type Experience = { org: string; role: string; period: string; place: str
 export type SkillGroup = { label: string; items: string[] };
 export type SiteContent = { projects: Project[]; experience: Experience[]; skills: SkillGroup[] };
 
+// Real captures of the live sites and the Naqsh demo video, plus drawn illustrations where
+// there is nothing public to capture. Keyed by slug so admin-edited content keeps its image.
+export const projectImages: Record<string, { src: string; real: boolean }> = {
+  naqsh: { src: '/projects/naqsh.jpg', real: true },
+  vectr: { src: '/projects/vectr.png', real: true },
+  'waqi-qr': { src: '/projects/waqi-qr.png', real: true },
+  trustflow: { src: '/projects/trustflow.svg', real: false },
+  'sonic-gui': { src: '/projects/sonic-gui.svg', real: false },
+  'local-rag': { src: '/projects/local-rag.svg', real: false },
+};
+
 export const profile = {
   name: 'Mostafa Eid',
   title: 'Full-Stack Developer',
@@ -76,8 +87,8 @@ export const projects: Project[] = [
       'Admin dashboard for the campaign.',
     ],
     links: [
-      { label: 'Source', href: 'https://github.com/lleoparden/WAQI-QR' },
-      { label: 'Live campaign', href: 'https://lleoparden.github.io/WAQI-QR/' },
+      { label: 'Source', href: 'https://github.com/waqi-app/WAQI-QR' },
+      { label: 'Live campaign', href: 'https://waqi-app.github.io/WAQI-QR/' },
     ],
   },
   {
