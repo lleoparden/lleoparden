@@ -1,150 +1,326 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { animate, motion, useInView } from 'framer-motion';
-import ProjectCard from '../components/ProjectCard';
-import Reveal from '../components/Reveal';
-import { profile } from '../content';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import Shader from '../fx/Shader';
+import { Count, Magnetic, Roles, Velocity } from '../fx/kit';
+import { intro, useMedia } from '../fx/intro';
+import { profile, projectImages } from '../content';
 import { useContent } from '../lib/content';
-import { spot } from '../lib/spot';
 
-function CountUp({ to }: { to: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  const [n, setN] = useState(0);
+const EASE = [0.7, 0, 0.2, 1] as const;
+const cairo = () =>
+  new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }).format(new Date());
+
+function Clock() {
+  const [t, setT] = useState(cairo);
   useEffect(() => {
-    if (!inView) return;
-    const c = animate(0, to, { duration: 1.4, ease: 'easeOut', onUpdate: (v) => setN(Math.round(v)) });
-    return () => c.stop();
-  }, [inView, to]);
-  return <span ref={ref}>{n}</span>;
+    const id = setInterval(() => setT(cairo()), 15000);
+    return () => clearInterval(id);
+  }, []);
+  return <span>{t} in Cairo</span>;
 }
 
-const rise = (i: number) => ({
-  initial: { opacity: 0, y: 22 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay: 0.1 + i * 0.07, ease: [0.2, 0.7, 0.2, 1] as const },
-});
+function Letters({ text, delay, className }: { text: string; delay: number; className?: string }) {
+  return (
+    <span className={`line ${className ?? ''}`} aria-hidden="true">
+      {text.split('').map((c, i) => (
+        <motion.span
+          key={i}
+          className="ch"
+          initial={{ y: '105%', rotate: 8 }}
+          animate={{ y: 0, rotate: 0 }}
+          transition={{ delay: delay + i * 0.045, duration: 0.9, ease: EASE }}
+        >
+          {c}
+        </motion.span>
+      ))}
+    </span>
+  );
+}
 
 function Hero() {
-  const { projects } = useContent();
-  const stats = [
-    { n: 52, l: 'merged pull requests on TrustFlow' },
-    { n: projects.length, l: 'projects built' },
-    { n: 3, l: 'merged PRs in Odysseus' },
-    { n: 2, l: 'internships at Orange Business' },
-  ];
+  const ref = useRef<HTMLElement>(null);
+  const name = useRef<HTMLHeadingElement>(null);
+  const [d] = useState(() => (intro.pending ? 1.9 : 0.3));
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '35%']);
+  const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
+
+  // Letters near the pointer swell along the font's weight axis.
+  useEffect(() => {
+    if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const chars = [...name.current!.querySelectorAll<HTMLElement>('.ch')];
+    let px = -9999;
+    let py = -9999;
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      for (const el of chars) {
+        const r = el.getBoundingClientRect();
+        const k = Math.max(0, 1 - Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2)) / 460);
+        el.style.fontVariationSettings = `'wght' ${Math.round(300 + 500 * k * k)}`;
+        el.classList.toggle('is-hot', k > 0.55);
+      }
+    };
+    const move = (e: PointerEvent) => {
+      px = e.clientX;
+      py = e.clientY;
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('pointermove', move);
+    };
+  }, []);
+
+  const fadeIn = (i: number) => ({
+    initial: { opacity: 0, y: 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: { delay: d + 0.5 + i * 0.08, duration: 0.7, ease: [0.2, 0.7, 0.2, 1] as const },
+  });
+
   return (
-    <section
-      className="hero"
-      aria-label="Introduction"
-      onPointerMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty('--hx', `${e.clientX - r.left}px`);
-        e.currentTarget.style.setProperty('--hy', `${e.clientY - r.top}px`);
-      }}
-    >
-      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
-      <div className="hero-copy">
-        <motion.p className="tag" {...rise(0)}>{profile.title} · New Cairo, Egypt</motion.p>
-        <h1 className="hero-h">
-          <motion.span {...rise(1)}>Building </motion.span>
-          <motion.em {...rise(2)}>AI and backend</motion.em>
-          <motion.span {...rise(3)}> products, end to end.</motion.span>
-        </h1>
-        <motion.p className="hero-sub" {...rise(4)}>{profile.summary}</motion.p>
-        <motion.div className="actions" {...rise(5)}>
-          <Link className="btn btn--primary" to="/projects">View projects</Link>
-          <a className="btn btn--secondary" href={profile.resume}>Download CV</a>
+    <section ref={ref} className="hx" aria-label="Introduction">
+      <div className="hx-bg"><Shader className="hx-gl" /></div>
+      <motion.div className="hx-in" style={{ y, opacity: fade, scale }}>
+        <motion.div className="hx-meta" {...fadeIn(0)}>
+          <span>{profile.title}</span>
+          <span>New Cairo, Egypt</span>
+          <Clock />
         </motion.div>
-        <motion.p className="hint" {...rise(6)}>
-          Tip: press <kbd>Ctrl</kbd> <kbd>K</kbd> to search everything on this site.
-        </motion.p>
-      </div>
-      <motion.aside className="stats-wrap" aria-label="At a glance" {...rise(3)}>
-        <ul className="stats">
-          {stats.map((s) => (
-            <li key={s.l} onPointerMove={spot}>
-              <strong><CountUp to={s.n} /></strong>
-              <span>{s.l}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="stats-foot">Ain Shams University, BSc Computer Science, 2027</p>
-      </motion.aside>
+
+        <h1 ref={name} className="hx-name" aria-label={profile.name}>
+          <Letters text="Mostafa" delay={d} />
+          <Letters text="Eid" delay={d + 0.25} className="line--end" />
+        </h1>
+
+        <div className="hx-foot">
+          <motion.div className="hx-copy" {...fadeIn(1)}>
+            <p className="hx-role">
+              <span className="hx-slash">/</span>
+              <Roles items={['AI and backend products', 'React and TypeScript', 'Python and FastAPI', 'Local RAG systems', 'Open source, merged']} />
+            </p>
+            <p className="hx-sub">{profile.tagline}</p>
+          </motion.div>
+          <motion.div className="hx-actions" {...fadeIn(2)}>
+            <Magnetic><Link className="btn btn--primary btn--xl" to="/projects" data-cursor="Go">View projects</Link></Magnetic>
+            <Magnetic><a className="btn btn--secondary btn--xl" href={profile.resume} data-cursor="PDF">Download CV</a></Magnetic>
+          </motion.div>
+        </div>
+      </motion.div>
+      <motion.div className="hx-cue" aria-hidden="true" {...fadeIn(4)}>
+        <span>Scroll</span><i />
+      </motion.div>
     </section>
   );
 }
 
-function Ticker() {
+function Stack() {
   const { skills } = useContent();
-  const row = skills.flatMap((g) => g.items).map((t) => <span key={t}>{t}</span>);
+  const items = skills.flatMap((g) => g.items);
   return (
-    <div className="ticker" aria-hidden="true">
-      <div className="ticker-track">{row}{row}</div>
-    </div>
+    <Velocity speed={2.4}>
+      {items.map((t, i) => (
+        <span key={t} className={i % 2 ? 'velo-o' : undefined}>{t}<b>✦</b></span>
+      ))}
+    </Velocity>
+  );
+}
+
+const STATEMENT =
+  'I build products end to end. React and TypeScript in front, Python and FastAPI behind it, and AI where it earns its place: local RAG, real-time systems and open source. I co-own TrustFlow, where 52 of my pull requests are merged, and I am finishing Computer Science at Ain Shams University.';
+
+function Word({ p, at, children }: { p: MotionValue<number>; at: [number, number]; children: string }) {
+  const o = useTransform(p, at, [0.12, 1]);
+  const yy = useTransform(p, at, [6, 0]);
+  return <motion.span className="w" style={{ opacity: o, y: yy }}>{children}</motion.span>;
+}
+
+function Statement() {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.4'] });
+  const words = STATEMENT.split(' ');
+  return (
+    <section className="st wrap" aria-label="About me">
+      <p className="kicker">About</p>
+      <p ref={ref} className="st-p">
+        <span className="sr-only">{STATEMENT}</span>
+        <span aria-hidden="true">
+          {words.map((w, i) => (
+            <Word key={i} p={scrollYProgress} at={[i / words.length, (i + 1) / words.length]}>{w}</Word>
+          ))}
+        </span>
+      </p>
+    </section>
+  );
+}
+
+function Numbers() {
+  const { projects } = useContent();
+  const stats = [
+    { n: 52, l: 'merged pull requests on TrustFlow' },
+    { n: projects.length, l: 'projects on this site' },
+    { n: 3, l: 'merged pull requests in Odysseus' },
+    { n: 68, l: 'rank in the ECPC qualifiers', pre: '#' },
+  ];
+  return (
+    <section className="nums wrap" aria-label="At a glance">
+      {stats.map((s, i) => (
+        <motion.div
+          key={s.l}
+          className="num"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-10% 0px' }}
+          transition={{ delay: i * 0.08, duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}
+        >
+          <strong>{s.pre}<Count to={s.n} /></strong>
+          <span>{s.l}</span>
+        </motion.div>
+      ))}
+    </section>
+  );
+}
+
+function Gallery() {
+  const { projects } = useContent();
+  const wide = useMedia('(min-width: 900px)');
+  const sec = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const [dist, setDist] = useState(0);
+  useLayoutEffect(() => {
+    if (!wide) return;
+    const t = track.current!;
+    const measure = () => setDist(Math.max(0, t.scrollWidth - window.innerWidth));
+    const ro = new ResizeObserver(measure);
+    ro.observe(t);
+    measure();
+    return () => ro.disconnect();
+  }, [wide, projects.length]);
+  const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end end'] });
+  const x = useTransform(scrollYProgress, (v) => -v * dist);
+
+  return (
+    <section
+      ref={sec}
+      className={wide ? 'gal gal--pin' : 'gal'}
+      style={wide ? { height: `calc(100vh + ${dist}px)` } : undefined}
+      aria-label="Selected work"
+    >
+      <div className="gal-sticky">
+        <motion.div ref={track} className="gal-track" style={wide ? { x } : undefined}>
+          <div className="gal-intro">
+            <p className="kicker">Selected work</p>
+            <h2 className="gal-h">Things<br />I built</h2>
+            <p className="gal-note">{projects.length} projects{wide ? ', scroll to move sideways' : ''}.</p>
+            <Link className="link" to="/projects">Search and filter all projects</Link>
+          </div>
+          {projects.map((p, i) => {
+            const img = projectImages[p.slug];
+            return (
+              <Link key={p.slug} to={`/work/${p.slug}`} className="gp" data-cursor="View">
+                <div className="gp-top">
+                  <span className="gp-n">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{p.year}</span>
+                </div>
+                <div className="gp-img">
+                  {img && <img src={img.src} alt={`${p.title}${img.real ? ' screenshot' : ' illustration'}`} loading="lazy" />}
+                </div>
+                <h3 className="gp-t">{p.title}</h3>
+                <p className="gp-s">{p.summary}</p>
+                <ul className="gp-stack">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+              </Link>
+            );
+          })}
+        </motion.div>
+        {wide && (
+          <div className="gal-bar" aria-hidden="true"><motion.i style={{ scaleX: scrollYProgress }} /></div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Work() {
+  const { experience } = useContent();
+  return (
+    <section className="xp wrap" aria-label="Experience">
+      <div className="xp-head">
+        <p className="kicker">Experience</p>
+        <h2 className="big-h">Where I have worked</h2>
+      </div>
+      <ul>
+        {experience.map((x, i) => (
+          <motion.li
+            key={x.org + x.period}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-8% 0px' }}
+            transition={{ delay: i * 0.06, duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
+          >
+            <Link to="/experience" className="xp-row" data-cursor="Open">
+              <span className="xp-p">{x.period}</span>
+              <span className="xp-org">{x.org}</span>
+              <span className="xp-role">{x.role}</span>
+              <span className="xp-go" aria-hidden="true">↗</span>
+            </Link>
+          </motion.li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function End() {
+  const [copied, setCopied] = useState(false);
+  return (
+    <section className="end" aria-label="Contact">
+      <Velocity speed={1.6}>
+        <span className="end-word">Let&rsquo;s build something<b>✦</b></span>
+        <span className="end-word velo-o">Let&rsquo;s build something<b>✦</b></span>
+      </Velocity>
+      <div className="end-in wrap">
+        <Magnetic strength={0.45}>
+          <a className="blob" href={`mailto:${profile.email}`} data-cursor="Write">
+            <span>Email me</span>
+          </a>
+        </Magnetic>
+        <div className="end-side">
+          <p className="end-mail">{profile.email}</p>
+          <button
+            className="btn btn--secondary"
+            onClick={() => {
+              navigator.clipboard?.writeText(profile.email).then(() => {
+                setCopied(true);
+                setTimeout(() => setCopied(false), 1800);
+              });
+            }}
+          >
+            {copied ? 'Copied' : 'Copy address'}
+          </button>
+          <ul className="end-links">
+            <li><a className="link" href={profile.github}>GitHub</a></li>
+            <li><a className="link" href={profile.linkedin}>LinkedIn</a></li>
+            <li><Link className="link" to="/contact">Contact form</Link></li>
+          </ul>
+        </div>
+      </div>
+    </section>
   );
 }
 
 export default function Home() {
-  const { projects, experience } = useContent();
   return (
     <>
       <Hero />
-      <Ticker />
-
-      <section className="section">
-        <div className="section-head row-head">
-          <div>
-            <p className="eyebrow">Selected work</p>
-            <h2 className="h2">Recent projects</h2>
-          </div>
-          <Link className="link" to="/projects">All projects</Link>
-        </div>
-        <ul className="cards">
-          {projects.slice(0, 4).map((p, i) => (
-            <li key={p.slug}><Reveal delay={(i % 2) * 0.05}><ProjectCard p={p} i={i} /></Reveal></li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="section">
-        <div className="section-head row-head">
-          <div>
-            <p className="eyebrow">Experience</p>
-            <h2 className="h2">Where I have worked</h2>
-          </div>
-          <Link className="link" to="/experience">Full timeline</Link>
-        </div>
-        <ul className="mini">
-          {experience.slice(0, 2).map((x) => (
-            <li key={x.org + x.period}>
-              <Reveal>
-                <div className="panel mini-card">
-                  <span className="mono">{x.period}</span>
-                  <h3 className="tl-org">{x.org}</h3>
-                  <p className="tl-role">{x.role}</p>
-                  <p className="tl-pt">{x.points.join(' ')}</p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="section">
-        <Reveal>
-          <div className="cta">
-            <div>
-              <h2 className="h2">Have something to build?</h2>
-              <p className="lead">Email is the quickest way to reach me.</p>
-            </div>
-            <div className="actions">
-              <Link className="btn btn--primary" to="/contact">Get in touch</Link>
-              <Link className="btn btn--secondary" to="/about">About and stack</Link>
-            </div>
-          </div>
-        </Reveal>
-      </section>
+      <Stack />
+      <Statement />
+      <Numbers />
+      <Gallery />
+      <Work />
+      <End />
     </>
   );
 }
