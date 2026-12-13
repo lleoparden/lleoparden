@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
-import SplitText from '../bits/SplitText';
 import Magnet from '../bits/Magnet';
 import Marquee from '../components/Marquee';
 import Reveal from '../components/Reveal';
@@ -12,7 +11,7 @@ import { supabase } from '../lib/supabase';
 const Hero3D = lazy(() => import('../components/Hero3D'));
 
 const WORDS = ['AI products', 'backends', 'interfaces', 'real-time systems', 'open source'];
-const PALETTE = ['#c8ff2e', '#ff4d2e', '#f1eee7', '#8fd3ff', '#ffd23e', '#c9b8ff'];
+const PALETTE = ['#d4a94a', '#8b7aa8'];
 
 function webgl() {
   try {
@@ -64,7 +63,6 @@ function RotatingWord() {
 }
 
 function Hero() {
-  const [first, ...rest] = profile.name.split(' ');
   const [gl] = useState(webgl);
   return (
     <section className="hero" aria-label="Introduction">
@@ -82,14 +80,14 @@ function Hero() {
           New Cairo <CairoClock />
         </span>
       </div>
-      <h1 className="hero-name" aria-label={profile.name}>
-        <SplitText tag="span" text={first} className="l1" splitType="chars" effect="rise" trigger="load" delay={40} duration={1} textAlign="left" />
-        <SplitText tag="span" text={rest.join(' ')} className="l2" splitType="chars" effect="rise" trigger="load" delay={40} duration={1} textAlign="left" />
-      </h1>
-      <div className="hero-foot">
-        <p className="hero-lead">
+      <div className="hero-body">
+        <h1 className="hero-h">
           Full-stack developer building <RotatingWord />
           from Cairo.
+        </h1>
+        <p className="hero-sub">
+          I&apos;m {profile.name}, a final-year Computer Science student working on AI products, backends and
+          real-time systems.
         </p>
         <div className="actions">
           <Magnet padding={60} magnetStrength={4}>
@@ -99,10 +97,12 @@ function Hero() {
             <a className="btn btn--ghost" href={profile.resume}>Download CV</a>
           </Magnet>
         </div>
-        <span className="scroll-cue" aria-hidden="true">
-          <i /> scroll
-        </span>
       </div>
+      <dl className="hero-facts">
+        <div><dt>TrustFlow</dt><dd>52 merged pull requests</dd></div>
+        <div><dt>Orange Business</dt><dd>Internships, 2025 and 2026</dd></div>
+        <div><dt>Ain Shams University</dt><dd>BSc Computer Science, 2027</dd></div>
+      </dl>
     </section>
   );
 }
@@ -188,7 +188,7 @@ function Experience() {
       points: [education.achievement],
     },
   ];
-  const bg = ['#c8ff2e', '#f1eee7', '#ff4d2e', '#16161a', '#8fd3ff', '#ffd23e'];
+  const bg = ['#d4a94a', '#8b7aa8', '#26242c'];
   return (
     <section id="experience" className="section">
       <Reveal>
@@ -197,7 +197,7 @@ function Experience() {
       </Reveal>
       <div className="xp">
         {cards.map((c, i) => {
-          const dark = bg[i % bg.length] === '#16161a';
+          const dark = bg[i % bg.length] === '#26242c';
           return (
             <article
               key={c.org + c.period}

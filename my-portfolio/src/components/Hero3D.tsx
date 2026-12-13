@@ -20,14 +20,14 @@ function Knot() {
     mesh.current.rotation.y += dt * 0.26;
     group.current.rotation.y += (pointer.x * 0.5 - group.current.rotation.y) * 0.05;
     group.current.rotation.x += (-pointer.y * 0.35 - group.current.rotation.x) * 0.05;
-    group.current.position.x += (pointer.x * 0.5 - group.current.position.x) * 0.04;
+    group.current.position.x += (0.7 + pointer.x * 0.4 - group.current.position.x) * 0.04;
     group.current.position.y += (pointer.y * 0.3 - group.current.position.y) * 0.04;
   });
   return (
-    <group ref={group}>
+    <group ref={group} scale={0.82}>
       <mesh ref={mesh}>
         <torusKnotGeometry args={[1, 0.36, 256, 40, 2, 3]} />
-        <MeshDistortMaterial color="#c8ff2e" roughness={0.12} metalness={1} distort={0.22} speed={1.8} />
+        <MeshDistortMaterial color="#d4a94a" roughness={0.2} metalness={1} distort={0.16} speed={1.4} />
       </mesh>
     </group>
   );
@@ -40,10 +40,10 @@ function Satellites() {
     ref.current.rotation.y += dt * 0.08;
   });
   const items: { p: [number, number, number]; c: string; s: number; wire?: boolean }[] = [
-    { p: [2.6, 1.1, 0], c: '#ff4d2e', s: 0.28 },
-    { p: [-2.7, -0.9, 0.6], c: '#f1eee7', s: 0.22 },
-    { p: [-1.6, 1.8, -0.6], c: '#c8ff2e', s: 0.4, wire: true },
-    { p: [1.9, -1.8, 0.4], c: '#f1eee7', s: 0.5, wire: true },
+    { p: [2.6, 1.1, 0], c: '#d4a94a', s: 0.26 },
+    { p: [-2.7, -0.9, 0.6], c: '#8b7aa8', s: 0.22 },
+    { p: [-1.6, 1.8, -0.6], c: '#8b7aa8', s: 0.4, wire: true },
+    { p: [1.9, -1.8, 0.4], c: '#d4a94a', s: 0.5, wire: true },
   ];
   return (
     <group ref={ref}>
@@ -66,8 +66,8 @@ export default function Hero3D() {
         <group rotation={[-Math.PI / 3, 0, 1]}>
           <Lightformer form="rect" intensity={5} position={[0, 5, -5]} scale={[12, 12, 1]} />
           <Lightformer form="rect" intensity={3} position={[-5, 1, -1]} scale={[8, 4, 1]} color="#ffffff" />
-          <Lightformer form="circle" intensity={4} position={[5, -1, 2]} scale={4} color="#ff4d2e" />
-          <Lightformer form="ring" intensity={2} position={[0, -4, 3]} scale={6} color="#c8ff2e" />
+          <Lightformer form="circle" intensity={3} position={[5, -1, 2]} scale={4} color="#b9a6d6" />
+          <Lightformer form="ring" intensity={2} position={[0, -4, 3]} scale={6} color="#ffe3a0" />
         </group>
       </Environment>
       <Knot />
