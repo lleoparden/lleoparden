@@ -1,249 +1,122 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
-import Magnet from '../bits/Magnet';
-import Marquee from '../components/Marquee';
 import Reveal from '../components/Reveal';
 import { education, openSource, profile } from '../content';
 import { sendMessage, useContent } from '../lib/content';
 import { supabase } from '../lib/supabase';
 
-const Hero3D = lazy(() => import('../components/Hero3D'));
-
-const WORDS = ['AI products', 'backends', 'interfaces', 'real-time systems', 'open source'];
-const PALETTE = ['#d4a94a', '#8b7aa8'];
-
-function webgl() {
-  try {
-    const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') || c.getContext('webgl'));
-  } catch {
-    return false;
-  }
-}
-
-function CairoClock() {
-  const [t, setT] = useState('');
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Africa/Cairo',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-    });
-    const tick = () => setT(fmt.format(new Date()));
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
-  return <span className="num">{t || '--:--:--'}</span>;
-}
-
-function RotatingWord() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setI((n) => (n + 1) % WORDS.length), 2200);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <span className="rot" aria-live="off">
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={WORDS[i]}
-          initial={{ y: '110%', rotate: 4 }}
-          animate={{ y: '0%', rotate: 0 }}
-          exit={{ y: '-110%', rotate: -4 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {WORDS[i]}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  );
-}
-
 function Hero() {
-  const [gl] = useState(webgl);
   return (
     <section className="hero" aria-label="Introduction">
-      <div className="hero-glow" aria-hidden="true" />
-      {gl && (
-        <div className="hero-canvas" aria-hidden="true">
-          <Suspense fallback={null}>
-            <Hero3D />
-          </Suspense>
-        </div>
-      )}
-      <div className="hero-top">
-        <span>{profile.title}</span>
-        <span>
-          New Cairo <CairoClock />
-        </span>
-      </div>
-      <div className="hero-body">
-        <h1 className="hero-h">
-          Full-stack developer building <RotatingWord />
-          from Cairo.
-        </h1>
-        <p className="hero-sub">
-          I&apos;m {profile.name}, a final-year Computer Science student working on AI products, backends and
-          real-time systems.
-        </p>
+      <div className="hero-copy">
+        <p className="tag">{profile.title} · New Cairo, Egypt</p>
+        <h1 className="hero-h">Building AI and backend products, end to end.</h1>
+        <p className="hero-sub">{profile.summary}</p>
         <div className="actions">
-          <Magnet padding={60} magnetStrength={4}>
-            <a className="btn btn--primary" href="#work">See the work</a>
-          </Magnet>
-          <Magnet padding={60} magnetStrength={4}>
-            <a className="btn btn--ghost" href={profile.resume}>Download CV</a>
-          </Magnet>
+          <a className="btn btn--primary" href="#work">View projects</a>
+          <a className="btn btn--secondary" href={profile.resume}>Download CV</a>
         </div>
       </div>
-      <dl className="hero-facts">
-        <div><dt>TrustFlow</dt><dd>52 merged pull requests</dd></div>
-        <div><dt>Orange Business</dt><dd>Internships, 2025 and 2026</dd></div>
-        <div><dt>Ain Shams University</dt><dd>BSc Computer Science, 2027</dd></div>
-      </dl>
+      <aside className="facts" aria-label="At a glance">
+        <h2 className="facts-h">At a glance</h2>
+        <dl>
+          <div><dt>TrustFlow</dt><dd>Co-owner, 52 merged pull requests</dd></div>
+          <div><dt>Orange Business</dt><dd>Internships, 2025 and 2026</dd></div>
+          <div><dt>Odysseus</dt><dd>3 merged open-source pull requests</dd></div>
+          <div><dt>Ain Shams University</dt><dd>BSc Computer Science, 2027</dd></div>
+        </dl>
+      </aside>
     </section>
   );
 }
 
 function Works() {
   const { projects } = useContent();
-  const [hover, setHover] = useState<number | null>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 220, damping: 26 });
-  const sy = useSpring(y, { stiffness: 220, damping: 26 });
-  const p = hover === null ? null : projects[hover];
-
   return (
     <section id="work" className="section">
-      <Reveal>
-        <p className="kicker">01 / Selected work</p>
-        <h2 className="h2">Things I built</h2>
-      </Reveal>
-      <ol
-        className="works"
-        onPointerMove={(e) => {
-          x.set(e.clientX + 28);
-          y.set(e.clientY - 150);
-        }}
-        onPointerLeave={() => setHover(null)}
-      >
-        {projects.map((pr, i) => (
-          <li key={pr.slug}>
-            <Link className="work-row" to={`/work/${pr.slug}`} onPointerEnter={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}>
-              <span className="work-n num">{String(i + 1).padStart(2, '0')}</span>
-              <span className="work-title">{pr.title}</span>
-              <span className="work-meta">
-                <span>{pr.stack.slice(0, 3).join(' / ')}</span>
-                <span className="num">{pr.year}</span>
-              </span>
-            </Link>
+      <div className="section-head">
+        <h2 className="h2">Projects</h2>
+        <p className="lead">Things I built, from hackathon entries to apps I still maintain.</p>
+      </div>
+      <ul className="cards">
+        {projects.map((p, i) => (
+          <li key={p.slug}>
+            <Reveal delay={(i % 2) * 0.05}>
+              <Link className="card" to={`/work/${p.slug}`}>
+                <span className="card-top">
+                  <span className="mono">{p.year}</span>
+                  <span className="card-arrow" aria-hidden="true">→</span>
+                </span>
+                <h3 className="card-title">{p.title}</h3>
+                <p className="card-sum">{p.summary}</p>
+                <ul className="chips">
+                  {p.stack.map((s) => (
+                    <li key={s} className="chip">{s}</li>
+                  ))}
+                </ul>
+              </Link>
+            </Reveal>
           </li>
         ))}
-      </ol>
-      <AnimatePresence>
-        {p && hover !== null && (
-          <motion.div
-            className="preview"
-            aria-hidden="true"
-            style={{ x: sx, y: sy, background: PALETTE[hover % PALETTE.length] }}
-            initial={{ opacity: 0, scale: 0.7, rotate: -8 }}
-            animate={{ opacity: 1, scale: 1, rotate: -4 }}
-            exit={{ opacity: 0, scale: 0.7, rotate: 4 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <span className="preview-n">{String(hover + 1).padStart(2, '0')}</span>
-            <span className="preview-status">{p.status}</span>
-            <span className="preview-stack">
-              {p.stack.map((s) => (
-                <b key={s}>{s}</b>
-              ))}
-            </span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </ul>
     </section>
   );
 }
 
 function Experience() {
   const { experience } = useContent();
-  const cards = [
-    ...experience.map((x) => ({
-      period: x.period,
-      org: x.org,
-      href: x.href,
-      role: x.role,
-      place: x.place,
-      points: x.points,
-    })),
-    {
-      period: education.period,
-      org: education.school,
-      href: '',
-      role: education.degree,
-      place: '',
-      points: [education.achievement],
-    },
-  ];
-  const bg = ['#d4a94a', '#8b7aa8', '#26242c'];
   return (
     <section id="experience" className="section">
-      <Reveal>
-        <p className="kicker">02 / Experience</p>
-        <h2 className="h2">Where I worked</h2>
-      </Reveal>
-      <div className="xp">
-        {cards.map((c, i) => {
-          const dark = bg[i % bg.length] === '#26242c';
-          return (
-            <article
-              key={c.org + c.period}
-              className={`xp-card${dark ? ' is-dark' : ''}`}
-              style={{ background: bg[i % bg.length], top: `calc(5.5rem + ${i} * 1.1rem)` }}
-            >
-              <div className="xp-top">
-                <span className="num">{c.period}</span>
-                <span>{c.place}</span>
-              </div>
-              <h3 className="xp-org">{c.href ? <a href={c.href}>{c.org}</a> : c.org}</h3>
-              <p className="xp-role">{c.role}</p>
-              <p className="xp-pt">{c.points.join(' ')}</p>
-            </article>
-          );
-        })}
+      <div className="section-head">
+        <h2 className="h2">Experience</h2>
       </div>
+      <ol className="timeline">
+        {experience.map((x) => (
+          <li key={x.org + x.period}>
+            <Reveal className="tl-row">
+              <span className="mono tl-when">{x.period}</span>
+              <div>
+                <h3 className="tl-org">{x.href ? <a className="link" href={x.href}>{x.org}</a> : x.org}</h3>
+                <p className="tl-role">{x.role}{x.place ? `, ${x.place}` : ''}</p>
+                <p className="tl-pt">{x.points.join(' ')}</p>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+        <li>
+          <Reveal className="tl-row">
+            <span className="mono tl-when">{education.period}</span>
+            <div>
+              <h3 className="tl-org">{education.school}</h3>
+              <p className="tl-role">{education.degree}</p>
+              <p className="tl-pt">{education.achievement}</p>
+            </div>
+          </Reveal>
+        </li>
+      </ol>
     </section>
   );
 }
 
 function OpenSource() {
   return (
-    <section className="oss">
-      <Marquee className="marquee--line" items={['Open source', 'Merged PRs', openSource.project, 'Open source', 'Merged PRs', openSource.project]} />
-      <div className="oss-in">
-        <Reveal>
-          <p className="kicker kicker--ink">03 / Open source</p>
-          <h2 className="h2">
-            <a href={openSource.href}>{openSource.project}</a>
-          </h2>
-          <p className="oss-note">
-            {openSource.period}. {openSource.note}
-          </p>
-        </Reveal>
+    <section className="section">
+      <div className="section-head">
+        <h2 className="h2">Open source</h2>
+        <p className="lead">
+          <a className="link" href={openSource.href}>{openSource.project}</a>, {openSource.period}. {openSource.note}
+        </p>
+      </div>
+      <Reveal>
         <ul className="prs">
-          {openSource.prs.map((pr, i) => (
-            <Reveal key={pr.n} delay={i * 0.08}>
-              <li>
-                <span className="pr-n num">#{pr.n}</span>
-                <span className="pr-t">{pr.what}</span>
-              </li>
-            </Reveal>
+          {openSource.prs.map((pr) => (
+            <li key={pr.n}>
+              <span className="mono pr-n">#{pr.n}</span>
+              <span>{pr.what}</span>
+            </li>
           ))}
         </ul>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -252,21 +125,20 @@ function Stack() {
   const { skills } = useContent();
   return (
     <section id="stack" className="section">
-      <Reveal>
-        <p className="kicker">04 / Stack</p>
-        <h2 className="h2">What I use</h2>
-      </Reveal>
+      <div className="section-head">
+        <h2 className="h2">Stack</h2>
+      </div>
       <div className="stack-grid">
-        {skills.map((g, gi) => (
-          <Reveal key={g.label} delay={gi * 0.06}>
-            <h3 className="stack-h">{g.label}</h3>
-            <ul className="chips">
-              {g.items.map((s) => (
-                <li key={s} className="chip">
-                  {s}
-                </li>
-              ))}
-            </ul>
+        {skills.map((g, i) => (
+          <Reveal key={g.label} delay={(i % 2) * 0.05}>
+            <div className="panel">
+              <h3 className="panel-h">{g.label}</h3>
+              <ul className="chips">
+                {g.items.map((s) => (
+                  <li key={s} className="chip">{s}</li>
+                ))}
+              </ul>
+            </div>
           </Reveal>
         ))}
       </div>
@@ -291,25 +163,20 @@ function Contact() {
     if (ok) form.reset();
   }
   return (
-    <section id="contact" className="section contact">
-      <Reveal>
-        <p className="kicker">05 / Contact</p>
-        <h2 className="h2 h2--xl">Let&apos;s talk</h2>
-      </Reveal>
-      <a className="mail" href={`mailto:${profile.email}`}>
-        <span>{profile.email}</span>
-        <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">
-          <path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" strokeWidth="2" />
-        </svg>
-      </a>
-      <div className="contact-grid">
-        <ul className="links">
-          <li><a className="link" href={profile.github}>GitHub</a></li>
-          <li><a className="link" href={profile.linkedin}>LinkedIn</a></li>
-          <li><a className="link" href={profile.resume}>CV as PDF</a></li>
-        </ul>
+    <section id="contact" className="section">
+      <div className="contact">
+        <div>
+          <h2 className="h2">Contact</h2>
+          <p className="lead">Email is the quickest way to reach me.</p>
+          <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <ul className="links">
+            <li><a className="link" href={profile.github}>GitHub</a></li>
+            <li><a className="link" href={profile.linkedin}>LinkedIn</a></li>
+            <li><a className="link" href={profile.resume}>CV as PDF</a></li>
+          </ul>
+        </div>
         {supabase && (
-          <form className="form" onSubmit={submit}>
+          <form className="form panel" onSubmit={submit}>
             <label className="field">Name<input name="name" required maxLength={120} autoComplete="name" /></label>
             <label className="field">Email<input name="email" type="email" required maxLength={200} autoComplete="email" /></label>
             <label className="field">Message<textarea name="body" required maxLength={4000} /></label>
@@ -329,12 +196,9 @@ function Contact() {
 }
 
 export default function Home() {
-  const { skills } = useContent();
-  const ticker = [profile.title, ...skills.flatMap((g) => g.items).slice(0, 10)];
   return (
     <>
       <Hero />
-      <Marquee items={ticker} />
       <Works />
       <Experience />
       <OpenSource />

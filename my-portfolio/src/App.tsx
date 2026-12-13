@@ -1,8 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import Lenis from 'lenis';
-import Cursor from './components/Cursor';
 import Home from './pages/Home';
 import Work from './pages/Work';
 import { profile } from './content';
@@ -28,21 +26,8 @@ function Progress() {
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const lenis = new Lenis();
-    let id = requestAnimationFrame(function raf(t) {
-      lenis.raf(t);
-      id = requestAnimationFrame(raf);
-    });
-    return () => {
-      cancelAnimationFrame(id);
-      lenis.destroy();
-    };
-  }, []);
   return (
     <div className="site">
-      <Cursor />
       <Progress />
       <header className="nav">
         <div className="nav-in">
@@ -60,7 +45,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       <main id="top">{children}</main>
       <footer className="footer">
         <span>{profile.name}, New Cairo, Egypt</span>
-        <span>Set in Syne and Space Grotesk. React, Three.js, Vite.</span>
+        <span>Built with React, TypeScript and Vite.</span>
       </footer>
     </div>
   );
