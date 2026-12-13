@@ -75,4 +75,4 @@ public/projects Project images
 
 ## Images
 
-Project images are real captures of the live sites or the demo video where those exist (Naqsh, Vectr, WAQI-QR). TrustFlow, SONiC-GUI and Local RAG have nothing public to capture, so they use drawn illustrations, labelled as such on each project page.
+Project images are real captures of the live sites or the demo video where those exist (Naqsh, Vectr, WAQI). TrustFlow, SONiC-GUI and Local RAG have nothing public to capture, so they use drawn illustrations, labelled as such on each project page.

@@ -19,7 +19,7 @@ export type SiteContent = { projects: Project[]; experience: Experience[]; skill
 export const projectImages: Record<string, { src: string; real: boolean }> = {
   naqsh: { src: '/projects/naqsh.jpg', real: true },
   vectr: { src: '/projects/vectr.png', real: true },
-  'waqi-qr': { src: '/projects/waqi-qr.png', real: true },
+  waqi: { src: '/projects/waqi.png', real: true },
   trustflow: { src: '/projects/trustflow.svg', real: false },
   'sonic-gui': { src: '/projects/sonic-gui.svg', real: false },
   'local-rag': { src: '/projects/local-rag.svg', real: false },
@@ -75,20 +75,24 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'waqi-qr',
-    title: 'WAQI-QR',
+    slug: 'waqi',
+    title: 'WAQI',
     year: '2026-27',
-    status: 'In progress',
-    stack: ['React Native', 'Supabase', 'JavaScript'],
+    status: 'In progress: graduation project at Ain Shams University, team of six',
+    stack: ['React Native', 'Supabase', 'FastAPI', 'Docker', 'PyTorch', 'XGBoost'],
     summary:
-      'An anti-scam platform for the Egyptian market, built as a capstone with a six-person team, plus a QR awareness campaign I built to support it.',
+      'A unified scam prevention app for Egypt. It checks every channel scammers use (calls, messages, links, QR codes and payment screenshots) and gives one clear verdict, explained in plain language.',
     bullets: [
-      'Campaign site with scan tracking, simulated scam messages and a spot-the-scam game.',
-      'Admin dashboard for the campaign.',
+      'Built for people paid informally through InstaPay, Vodafone Cash or Orange Cash, like small sellers, delivery workers and freelancers, who need to know a payment is real before handing anything over.',
+      'Separate engines collect evidence: an Egyptian Arabic and Arabizi message model, a Docker sandbox that opens links and QR destinations safely, forensics for faked payment screenshots, and scam-number reputation for calls.',
+      'An XGBoost classifier makes the final call and SHAP shows which evidence drove it. An LLM only puts that decision into one plain sentence; it never decides.',
+      'A shared correlation store connects the channels, so a number reported on a scam call is flagged the moment it texts on WhatsApp.',
+      'My part is the overall architecture, the backend and API layer, and how the engines talk to each other. I also built WAQI-QR, the QR awareness campaign with scan tracking, scam simulation and an admin dashboard.',
     ],
     links: [
-      { label: 'Source', href: 'https://github.com/waqi-app/WAQI-QR' },
-      { label: 'Live campaign', href: 'https://waqi-app.github.io/WAQI-QR/' },
+      { label: 'Project site', href: 'https://waqi-app.github.io/waqi-website/' },
+      { label: 'GitHub organization', href: 'https://github.com/waqi-app' },
+      { label: 'QR campaign', href: 'https://waqi-app.github.io/WAQI-QR/' },
     ],
   },
   {

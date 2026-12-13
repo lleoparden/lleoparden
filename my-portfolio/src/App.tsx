@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Link, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, MotionConfig, useScroll, useSpring } from 'framer-motion';
+import { Cursor, Preloader } from './fx/kit';
+import './fx/fx.css';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Experience from './pages/Experience';
@@ -62,11 +64,20 @@ function Layout() {
           </button>
         </div>
       </header>
+      <motion.div
+        key={`curtain${pathname}`}
+        className="curtain"
+        aria-hidden="true"
+        initial={{ scaleY: 1 }}
+        animate={{ scaleY: 0 }}
+        transition={{ duration: 0.75, ease: [0.7, 0, 0.2, 1] }}
+      />
       <motion.main
         key={pathname}
-        initial={{ opacity: 0, y: 10 }}
+        className={pathname === '/' ? 'main--full' : undefined}
+        initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }}
+        transition={{ duration: 0.6, delay: 0.25, ease: [0.2, 0.7, 0.2, 1] }}
       >
         <Outlet />
       </motion.main>
@@ -75,6 +86,8 @@ function Layout() {
         <span>Built with React, TypeScript and Vite.</span>
       </footer>
       <CommandPalette openSignal={signal} />
+      <Cursor />
+      <Preloader />
     </div>
   );
 }
@@ -92,6 +105,7 @@ function NotFound() {
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <BrowserRouter>
       <Scroll />
       <Routes>
@@ -114,5 +128,6 @@ export default function App() {
         </Route>
       </Routes>
     </BrowserRouter>
+    </MotionConfig>
   );
 }
