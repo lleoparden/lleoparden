@@ -4,6 +4,10 @@ import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion
 import Shader from '../fx/Shader';
 import { Count, Magnetic, Roles, Velocity } from '../fx/kit';
 import { intro, useMedia } from '../fx/intro';
+import Terminal from '../fx/Terminal';
+import DotField from '../fx/DotField';
+import { Badge, BigName, Rail } from '../fx/more';
+import { spot } from '../lib/spot';
 import { profile, projectImages } from '../content';
 import { useContent } from '../lib/content';
 
@@ -82,7 +86,7 @@ function Hero() {
   });
 
   return (
-    <section ref={ref} className="hx" aria-label="Introduction">
+    <section ref={ref} id="intro" className="hx" aria-label="Introduction">
       <div className="hx-bg"><Shader className="hx-gl" /></div>
       <motion.div className="hx-in" style={{ y, opacity: fade, scale }}>
         <motion.div className="hx-meta" {...fadeIn(0)}>
@@ -109,6 +113,9 @@ function Hero() {
             <Magnetic><a className="btn btn--secondary btn--xl" href={profile.resume} data-cursor="PDF">Download CV</a></Magnetic>
           </motion.div>
         </div>
+      </motion.div>
+      <motion.div className="hx-badge" {...fadeIn(3)}>
+        <Badge text="scroll to see the work · scroll to see the work · " to="work" />
       </motion.div>
       <motion.div className="hx-cue" aria-hidden="true" {...fadeIn(4)}>
         <span>Scroll</span><i />
@@ -205,6 +212,7 @@ function Gallery() {
   return (
     <section
       ref={sec}
+      id="work"
       className={wide ? 'gal gal--pin' : 'gal'}
       style={wide ? { height: `calc(100vh + ${dist}px)` } : undefined}
       aria-label="Selected work"
@@ -220,7 +228,17 @@ function Gallery() {
           {projects.map((p, i) => {
             const img = projectImages[p.slug];
             return (
-              <Link key={p.slug} to={`/work/${p.slug}`} className="gp" data-cursor="View">
+              <Link
+                key={p.slug}
+                to={`/work/${p.slug}`}
+                className="gp"
+                data-cursor="View"
+                onPointerMove={(e) => e.pointerType === 'mouse' && spot(e)}
+                onPointerLeave={(e) => {
+                  e.currentTarget.style.setProperty('--rx', '0deg');
+                  e.currentTarget.style.setProperty('--ry', '0deg');
+                }}
+              >
                 <div className="gp-top">
                   <span className="gp-n">{String(i + 1).padStart(2, '0')}</span>
                   <span>{p.year}</span>
@@ -246,7 +264,7 @@ function Gallery() {
 function Work() {
   const { experience } = useContent();
   return (
-    <section className="xp wrap" aria-label="Experience">
+    <section id="experience" className="xp wrap" aria-label="Experience">
       <div className="xp-head">
         <p className="kicker">Experience</p>
         <h2 className="big-h">Where I have worked</h2>
@@ -276,7 +294,7 @@ function Work() {
 function End() {
   const [copied, setCopied] = useState(false);
   return (
-    <section className="end" aria-label="Contact">
+    <section id="contact" className="end" aria-label="Contact">
       <Velocity speed={1.6}>
         <span className="end-word">Let&rsquo;s build something<b>✦</b></span>
         <span className="end-word velo-o">Let&rsquo;s build something<b>✦</b></span>
@@ -307,19 +325,49 @@ function End() {
           </ul>
         </div>
       </div>
+      <BigName text={profile.name} />
     </section>
   );
 }
 
+function Shell() {
+  return (
+    <section id="terminal" className="shell wrap" aria-label="Terminal">
+      <div className="shell-copy">
+        <p className="kicker">Terminal</p>
+        <h2 className="big-h">Ask the<br />terminal</h2>
+        <p className="shell-note">
+          A tiny shell over this site&rsquo;s content. Try <code>help</code>, <code>projects</code>, <code>open waqi</code> or <code>sudo hire-me</code>. Tab completes, arrow keys walk your history.
+        </p>
+      </div>
+      <Terminal />
+    </section>
+  );
+}
+
+const SECTIONS = [
+  { id: 'intro', label: 'Intro' },
+  { id: 'about', label: 'About' },
+  { id: 'work', label: 'Work' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'terminal', label: 'Terminal' },
+  { id: 'contact', label: 'Contact' },
+] as const;
+
 export default function Home() {
   return (
     <>
+      <Rail items={SECTIONS} />
       <Hero />
       <Stack />
-      <Statement />
-      <Numbers />
+      <div id="about" className="dotzone">
+        <DotField />
+        <Statement />
+        <Numbers />
+      </div>
       <Gallery />
       <Work />
+      <Shell />
       <End />
     </>
   );
