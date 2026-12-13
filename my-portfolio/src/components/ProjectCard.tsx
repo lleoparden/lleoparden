@@ -1,8 +1,21 @@
 import { Link } from 'react-router-dom';
 import type { Project } from '../content';
 import { spot } from '../lib/spot';
+import { queryWords } from '../lib/search';
 
-export default function ProjectCard({ p, i }: { p: Project; i: number }) {
+// Wraps search hits in <mark>.
+function Marked({ text, q }: { text: string; q: string }) {
+  const words = queryWords(q).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!words.length) return <>{text}</>;
+  const parts = text.split(new RegExp(`(${words.join('|')})`, 'gi'));
+  return (
+    <>
+      {parts.map((s, i) => (i % 2 ? <mark key={i}>{s}</mark> : s))}
+    </>
+  );
+}
+
+export default function ProjectCard({ p, i, q = '', active = [] }: { p: Project; i: number; q?: string; active?: string[] }) {
   return (
     <Link className="card" to={`/work/${p.slug}`} onPointerMove={spot}>
       <span
@@ -16,11 +29,11 @@ export default function ProjectCard({ p, i }: { p: Project; i: number }) {
         <span className="mono">{p.year}</span>
         <span className="card-arrow" aria-hidden="true">→</span>
       </span>
-      <h3 className="card-title">{p.title}</h3>
-      <p className="card-sum">{p.summary}</p>
+      <h3 className="card-title"><Marked text={p.title} q={q} /></h3>
+      <p className="card-sum"><Marked text={p.summary} q={q} /></p>
       <ul className="chips">
         {p.stack.map((s) => (
-          <li key={s} className="chip">{s}</li>
+          <li key={s} className={`chip${active.includes(s) ? ' chip--on' : ''}`}>{s}</li>
         ))}
       </ul>
     </Link>

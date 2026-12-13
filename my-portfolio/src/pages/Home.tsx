@@ -56,6 +56,9 @@ function Hero() {
           <Link className="btn btn--primary" to="/projects">View projects</Link>
           <a className="btn btn--secondary" href={profile.resume}>Download CV</a>
         </motion.div>
+        <motion.p className="hint" {...rise(6)}>
+          Tip: press <kbd>Ctrl</kbd> <kbd>K</kbd> to search everything on this site.
+        </motion.p>
       </div>
       <motion.aside className="stats-wrap" aria-label="At a glance" {...rise(3)}>
         <ul className="stats">
