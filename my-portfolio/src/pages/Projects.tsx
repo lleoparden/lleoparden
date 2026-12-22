@@ -75,7 +75,7 @@ export default function Projects() {
           <kbd>/</kbd>
         </label>
         <div className="filters" role="group" aria-label="Filter by technology, all selected must match">
-          {allTech.slice(0, 12).map(([t, n]) => {
+          {allTech.filter(([t], i) => i < 12 || techs.includes(t)).map(([t, n]) => {
             const on = techs.includes(t);
             return (
               <button

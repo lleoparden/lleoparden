@@ -33,7 +33,7 @@ export default function ProjectCard({ p, i, q = '', active = [] }: { p: Project;
         <span className="mono">{p.year}</span>
         <span className="card-arrow" aria-hidden="true">→</span>
       </span>
-      <h3 className="card-title"><Marked text={p.title} q={q} /></h3>
+      <h2 className="card-title"><Marked text={p.title} q={q} /></h2>
       <p className="card-sum"><Marked text={p.summary} q={q} /></p>
       <ul className="chips">
         {p.stack.map((s) => (

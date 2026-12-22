@@ -35,11 +35,12 @@ export default function CommandPalette({ openSignal }: { openSignal: number }) {
   }, []);
 
   useEffect(() => {
-    if (open) {
-      setQ('');
-      setSel(0);
-      requestAnimationFrame(() => input.current?.focus());
-    }
+    if (!open) return;
+    const opener = document.activeElement as HTMLElement | null;
+    setQ('');
+    setSel(0);
+    requestAnimationFrame(() => input.current?.focus());
+    return () => opener?.focus({ preventScroll: true });
   }, [open]);
 
   useEffect(() => {
@@ -65,13 +66,16 @@ export default function CommandPalette({ openSignal }: { openSignal: number }) {
         text: `${p.stack.join(' ')} ${p.summary} ${p.bullets.join(' ')}`,
         run: go(`/work/${p.slug}`),
       })),
-      ...techs.map((t) => ({
-        group: 'Filter projects by',
-        label: t,
-        hint: `${projects.filter((p) => p.stack.includes(t)).length} projects`,
-        text: 'technology tech stack',
-        run: go(`/projects?tech=${encodeURIComponent(t)}`),
-      })),
+      ...techs.map((t) => {
+        const n = projects.filter((p) => p.stack.includes(t)).length;
+        return {
+          group: 'Filter projects by',
+          label: t,
+          hint: `${n} project${n === 1 ? '' : 's'}`,
+          text: 'technology tech stack',
+          run: go(`/projects?tech=${encodeURIComponent(t)}`),
+        };
+      }),
       {
         group: 'Actions',
         label: 'Copy email address',
@@ -141,6 +145,7 @@ export default function CommandPalette({ openSignal }: { openSignal: number }) {
                   if (e.key === 'ArrowDown') { e.preventDefault(); setSel((s) => Math.min(s + 1, list.length - 1)); }
                   if (e.key === 'ArrowUp') { e.preventDefault(); setSel((s) => Math.max(s - 1, 0)); }
                   if (e.key === 'Enter') pick(list[sel]);
+                  if (e.key === 'Tab') e.preventDefault(); // arrows move; Tab must not reach the page behind
                 }}
               />
               <ul className="pal-list" ref={listRef}>

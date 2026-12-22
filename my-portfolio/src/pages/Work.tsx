@@ -2,12 +2,14 @@ import { Link, useParams } from 'react-router-dom';
 import Reveal from '../components/Reveal';
 import { projectImages } from '../content';
 import { useContent } from '../lib/content';
+import { useTitle } from '../lib/title';
 
 export default function Work() {
   const { slug } = useParams();
   const { projects } = useContent();
   const i = projects.findIndex((p) => p.slug === slug);
   const p = projects[i];
+  useTitle(p?.title ?? 'No such project');
 
   if (!p) {
     return (
@@ -50,12 +52,12 @@ export default function Work() {
       </dl>
       <ol className="case-points">
         {p.bullets.map((b, n) => (
-          <Reveal key={b} delay={n * 0.06}>
-            <li>
+          <li key={b}>
+            <Reveal delay={n * 0.06}>
               <span className="num">{String(n + 1).padStart(2, '0')}</span>
               <p>{b}</p>
-            </li>
-          </Reveal>
+            </Reveal>
+          </li>
         ))}
       </ol>
       <nav className="case-nav" aria-label="Other projects">
