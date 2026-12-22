@@ -17,7 +17,7 @@ I focus on production-ready software: clear architecture, tested backends, respo
 
 ## Currently
 
-- Co-Owner at [TrustFlow](https://github.com/abyssrift/TrustFlow) — building a configurable pipeline workflow engine and task app end to end (Expo / React Native, Supabase, Paymob). Live at portal.trustedgellc.com
+- Co-Owner at [TrustFlow](https://portal.trustedgellc.com) — building a configurable pipeline workflow engine and task app end to end (Expo / React Native, Supabase, Paymob). Live at portal.trustedgellc.com
 - Software Development Intern at Orange Business — Network Software Factory team (Jul-Oct 2025 and Jul-Aug 2026)
 - Freelance Web Developer — React, Python, FastAPI
 - Contributor to [Odysseus](https://github.com/odysseus-dev/odysseus) — open-source self-hosted AI workspace (merged PRs)
@@ -26,14 +26,16 @@ I focus on production-ready software: clear architecture, tested backends, respo
 ## Featured Projects
 
 [![Vectr](https://github-readme-stats.vercel.app/api/pin/?username=lleoparden&repo=vectr&theme=github_dark&hide_border=true)](https://github.com/lleoparden/vectr)
+[![Charon](https://github-readme-stats.vercel.app/api/pin/?username=lleoparden&repo=charon&theme=github_dark&hide_border=true)](https://github.com/lleoparden/charon)
 [![Naqsh](https://github-readme-stats.vercel.app/api/pin/?username=lleoparden&repo=naqsh&theme=github_dark&hide_border=true)](https://github.com/lleoparden/naqsh)
 [![RAG NLP Project](https://github-readme-stats.vercel.app/api/pin/?username=lleoparden&repo=RAG-NLP-project&theme=github_dark&hide_border=true)](https://github.com/lleoparden/RAG-NLP-project)
 [![Job Tracker](https://github-readme-stats.vercel.app/api/pin/?username=lleoparden&repo=job-tracker&theme=github_dark&hide_border=true)](https://github.com/lleoparden/job-tracker)
 
 | Project | Description | Stack | Status |
 |---|---|---|---|
-| [TrustFlow](https://github.com/abyssrift/TrustFlow) | Configurable pipeline workflow engine wrapped in a task app for web, iOS and Android | TypeScript, Expo, React Native, Supabase, Paymob | Production |
-| [Vectr](https://github.com/lleoparden/vectr) | Desktop vector illustration app where every layer compiles to readable React + Tailwind | Electron, React 19, TypeScript, CanvasKit/Skia, Tailwind | v0.5.6 |
+| [TrustFlow](https://portal.trustedgellc.com) | Configurable pipeline workflow engine wrapped in a task app for web, iOS and Android | TypeScript, Expo, React Native, Supabase, Paymob | Production |
+| [Vectr](https://github.com/lleoparden/vectr) | Desktop vector illustration app where every layer compiles to readable React + Tailwind | Electron, React 19, TypeScript, CanvasKit/Skia, Tailwind | In development |
+| [Charon](https://github.com/lleoparden/charon) | Windows app that moves installed programs to another drive without breaking them, plus disk analysis, cleanup and uninstalling | Rust, GPUI | Released |
 | [Naqsh](https://github.com/lleoparden/naqsh) | Arabic-first visual localizer: images to editable, translated, RTL-typeset layers. Meta Global AI Hackathon entry | React, Vite, TypeScript, Python, FastAPI | Complete |
 | [Local RAG System](https://github.com/lleoparden/RAG-NLP-project) | Private document Q and A with retrieval, embeddings and local inference | FastAPI, ChromaDB, Ollama, Docker | Complete |
 | [Job Application Tracking System](https://github.com/lleoparden/job-tracker) | Job tracking across web, mobile and browser extension | React, Vite, FastAPI, Firebase | In progress |

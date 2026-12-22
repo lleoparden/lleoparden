@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
+import { useTitle } from '../lib/title';
 
 export default function PageHead({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) {
+  useTitle(title);
   return (
     <motion.header
       className="page-head"

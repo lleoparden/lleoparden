@@ -13,6 +13,7 @@ import Work from './pages/Work';
 import CommandPalette from './components/CommandPalette';
 import { profile } from './content';
 import { track } from './lib/content';
+import { useTitle } from './lib/title';
 
 // The admin pulls in Astryx and its CSS; keep it out of the public bundle.
 const Admin = lazy(() => import('./admin/Admin'));
@@ -60,7 +61,7 @@ function Layout() {
               ))}
             </ul>
           </nav>
-          <button className="kbd" onClick={() => setSignal((s) => s + 1)} aria-label="Open the jump-to menu">
+          <button className="kbd" onClick={() => setSignal((s) => s + 1)}>
             <span>Search</span> <kbd>Ctrl K</kbd>
           </button>
         </div>
@@ -94,6 +95,7 @@ function Layout() {
 }
 
 function NotFound() {
+  useTitle('Page not found');
   return (
     <section className="notfound">
       <h1 className="h2">Page not found</h1>

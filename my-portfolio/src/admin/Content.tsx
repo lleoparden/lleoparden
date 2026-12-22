@@ -8,10 +8,11 @@ import { TextArea } from '@astryxdesign/core/TextArea';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { fallback, type SiteContent } from '../content';
 import { supabase } from '../lib/supabase';
+import { parse, show, type Kind } from './fields';
 
-type Kind = 'text' | 'textarea' | 'csv' | 'lines' | 'links';
 type Field = { key: string; label: string; kind: Kind };
-type Item = Record<string, unknown>;
+// Every field is edited as plain text and parsed on save, so commas and new lines can be typed.
+type Draft = Record<string, string>;
 
 const SECTIONS: Record<keyof SiteContent, { title: string; titleKey: string; fields: Field[] }> = {
   projects: {
@@ -50,40 +51,35 @@ const SECTIONS: Record<keyof SiteContent, { title: string; titleKey: string; fie
   },
 };
 
-const show = (v: unknown, kind: Kind): string => {
-  if (kind === 'csv') return ((v as string[]) ?? []).join(', ');
-  if (kind === 'lines') return ((v as string[]) ?? []).join('\n');
-  if (kind === 'links') return ((v as { label: string; href: string }[]) ?? []).map((l) => `${l.label} | ${l.href}`).join('\n');
-  return (v as string) ?? '';
-};
-const parse = (s: string, kind: Kind): unknown => {
-  const clean = (a: string[]) => a.map((x) => x.trim()).filter(Boolean);
-  if (kind === 'csv') return clean(s.split(','));
-  if (kind === 'lines') return clean(s.split('\n'));
-  if (kind === 'links')
-    return clean(s.split('\n')).map((line) => {
-      const [label, ...rest] = line.split('|');
-      return { label: label.trim(), href: rest.join('|').trim() };
-    });
-  return s;
-};
+const toDrafts = (key: keyof SiteContent, items: unknown): Draft[] =>
+  (items as Record<string, unknown>[]).map((x) => Object.fromEntries(SECTIONS[key].fields.map((f) => [f.key, show(x[f.key], f.kind)])));
 
 export default function Content() {
   const [key, setKey] = useState<keyof SiteContent>('projects');
-  const [items, setItems] = useState<Item[]>([]);
+  const [items, setItems] = useState<Draft[]>([]);
+  const [ready, setReady] = useState(false);
   const [note, setNote] = useState<{ status: 'success' | 'error' | 'info'; text: string } | null>(null);
   const sec = SECTIONS[key];
 
   useEffect(() => {
+    let live = true;
     setNote(null);
-    void Promise.resolve(supabase!.from('site_content').select('data').eq('key', key).maybeSingle()).then(({ data }) => {
-      const stored = data?.data as Item[] | undefined;
-      setItems(stored?.length ? stored : (fallback[key] as unknown as Item[]));
+    setItems([]);
+    setReady(false);
+    void Promise.resolve(supabase!.from('site_content').select('data').eq('key', key).maybeSingle()).then(({ data, error }) => {
+      if (!live) return;
+      // Stay not ready on failure: saving the built-in content over stored edits would lose them.
+      if (error) return setNote({ status: 'error', text: `Could not load: ${error.message}` });
+      setItems(toDrafts(key, data?.data?.length ? data.data : fallback[key]));
+      setReady(true);
     });
+    return () => {
+      live = false;
+    };
   }, [key]);
 
   const edit = (i: number, f: Field, raw: string) =>
-    setItems((xs) => xs.map((x, j) => (j === i ? { ...x, [f.key]: parse(raw, f.kind) } : x)));
+    setItems((xs) => xs.map((x, j) => (j === i ? { ...x, [f.key]: raw } : x)));
   const move = (i: number, d: number) =>
     setItems((xs) => {
       const j = i + d;
@@ -94,16 +90,17 @@ export default function Content() {
     });
 
   async function save() {
-    const bad = items.find((x) => !String(x[sec.titleKey] ?? '').trim());
-    if (bad) return setNote({ status: 'error', text: `Every entry needs a ${sec.titleKey}.` });
-    const { error } = await supabase!.from('site_content').upsert({ key, data: items, updated_at: new Date().toISOString() });
+    const missing = [sec.titleKey, ...(key === 'projects' ? ['slug'] : [])].find((k) => items.some((x) => !x[k]?.trim()));
+    if (missing) return setNote({ status: 'error', text: `Every entry needs a ${missing}.` });
+    const data = items.map((x) => Object.fromEntries(sec.fields.map((f) => [f.key, parse(x[f.key] ?? '', f.kind)])));
+    const { error } = await supabase!.from('site_content').upsert({ key, data, updated_at: new Date().toISOString() });
     setNote(error ? { status: 'error', text: error.message } : { status: 'success', text: 'Saved. The public site shows it on next load.' });
   }
   async function reset() {
     if (!confirm('Remove your edits and go back to the built-in content for this section?')) return;
     const { error } = await supabase!.from('site_content').delete().eq('key', key);
     if (error) return setNote({ status: 'error', text: error.message });
-    setItems(fallback[key] as unknown as Item[]);
+    setItems(toDrafts(key, fallback[key]));
     setNote({ status: 'info', text: 'Reset to the built-in content.' });
   }
 
@@ -120,7 +117,7 @@ export default function Content() {
         <Card key={i} padding={4}>
           <Stack gap={3}>
             <Stack direction="horizontal" justify="between" align="center">
-              <Heading level={3}>{String(it[sec.titleKey] || 'Untitled')}</Heading>
+              <Heading level={3}>{it[sec.titleKey] || 'Untitled'}</Heading>
               <Stack direction="horizontal" gap={1}>
                 <Button size="sm" label="Up" isDisabled={i === 0} onClick={() => move(i, -1)} />
                 <Button size="sm" label="Down" isDisabled={i === items.length - 1} onClick={() => move(i, 1)} />
@@ -134,17 +131,17 @@ export default function Content() {
             </Stack>
             {sec.fields.map((f) =>
               f.kind === 'text' || f.kind === 'csv' ? (
-                <TextInput key={f.key} label={f.label} value={show(it[f.key], f.kind)} onChange={(v) => edit(i, f, v)} />
+                <TextInput key={f.key} label={f.label} value={it[f.key] ?? ''} onChange={(v) => edit(i, f, v)} />
               ) : (
-                <TextArea key={f.key} label={f.label} rows={f.kind === 'textarea' ? 3 : 4} value={show(it[f.key], f.kind)} onChange={(v) => edit(i, f, v)} />
+                <TextArea key={f.key} label={f.label} rows={f.kind === 'textarea' ? 3 : 4} value={it[f.key] ?? ''} onChange={(v) => edit(i, f, v)} />
               ),
             )}
           </Stack>
         </Card>
       ))}
       <Stack direction="horizontal" gap={2}>
-        <Button label="Add entry" onClick={() => setItems((xs) => [...xs, {}])} />
-        <Button variant="primary" label="Save changes" clickAction={save} />
+        <Button label="Add entry" isDisabled={!ready} onClick={() => setItems((xs) => [...xs, {}])} />
+        <Button variant="primary" label="Save changes" isDisabled={!ready} clickAction={save} />
         <Button variant="ghost" label="Reset to built-in" clickAction={reset} />
       </Stack>
     </Stack>

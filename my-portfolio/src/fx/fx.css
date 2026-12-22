@@ -45,6 +45,8 @@
   background: linear-gradient(rgba(19, 19, 23, 0.8), rgba(19, 19, 23, 0));
   backdrop-filter: none; border-bottom-color: transparent;
 }
+/* past the hero (the rail is showing) text scrolls underneath, so the bar turns solid */
+.site:has(.rail:not(.is-hidden)) .nav { background: rgba(19, 19, 23, 0.85); backdrop-filter: blur(12px); border-bottom-color: var(--line); }
 
 /* ---------- hero ---------- */
 .hx { position: relative; min-height: 100svh; display: flex; flex-direction: column; isolation: isolate; overflow: clip; }
@@ -109,11 +111,11 @@
 
 /* ---------- numbers ---------- */
 .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: clamp(90px, 14vh, 160px); }
-.num { padding: 32px 24px 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.num:first-child { border-left: 0; padding-left: 0; }
-.num strong { display: block; font: 700 clamp(3.4rem, 8vw, 8rem)/0.9 var(--display); letter-spacing: -0.05em; color: var(--fg); font-variant-numeric: tabular-nums; }
-.num:first-child strong { color: var(--rose-text); }
-.num > span { display: block; max-width: 18ch; margin-top: 14px; color: var(--dim); }
+.stat { padding: 32px 24px 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat strong { display: block; font: 700 clamp(3.4rem, 8vw, 8rem)/0.9 var(--display); letter-spacing: -0.05em; color: var(--fg); font-variant-numeric: tabular-nums; }
+.stat:first-child strong { color: var(--rose-text); }
+.stat > span { display: block; max-width: 18ch; margin-top: 14px; color: var(--dim); }
 
 /* ---------- pinned sideways gallery ---------- */
 .gal { position: relative; }
@@ -269,8 +271,8 @@
   .hx-in { padding-bottom: 56px; }
   .hx-name { font-size: 23vw; }
   .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .num:nth-child(3) { border-left: 0; padding-left: 0; }
-  .num { padding-bottom: 28px; }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .stat { padding-bottom: 28px; }
   .xp-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'org go' 'role go' 'p go'; }
 }
 @media (prefers-reduced-motion: reduce) {

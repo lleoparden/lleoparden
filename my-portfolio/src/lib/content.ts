@@ -33,7 +33,8 @@ export function useContent(): SiteContent {
 
 export function track(path: string) {
   if (!supabase || location.hostname === 'localhost') return;
-  void supabase.from('page_views').insert({ path, referrer: document.referrer.slice(0, 200) || null });
+  // The query builder is lazy: nothing is sent until then() is called.
+  supabase.from('page_views').insert({ path, referrer: document.referrer.slice(0, 200) || null }).then();
 }
 
 export async function sendMessage(m: { name: string; email: string; body: string }): Promise<boolean> {

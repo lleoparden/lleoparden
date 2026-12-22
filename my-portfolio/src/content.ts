@@ -19,6 +19,7 @@ export type SiteContent = { projects: Project[]; experience: Experience[]; skill
 export const projectImages: Record<string, { src: string; real: boolean }> = {
   naqsh: { src: '/projects/naqsh.jpg', real: true },
   vectr: { src: '/projects/vectr.png', real: true },
+  charon: { src: '/projects/charon.webp', real: true },
   waqi: { src: '/projects/waqi.svg', real: false },
   trustflow: { src: '/projects/trustflow.svg', real: false },
   'sonic-gui': { src: '/projects/sonic-gui.svg', real: false },
@@ -60,7 +61,7 @@ export const projects: Project[] = [
     slug: 'vectr',
     title: 'Vectr',
     year: '2026',
-    status: 'In development, v0.5.6 released',
+    status: 'In development, with releases on GitHub',
     stack: ['Electron', 'React', 'TypeScript', 'CanvasKit/Skia'],
     summary:
       'A desktop vector illustration app with layered documents, drawing tools, transforms, gradients, artboards and persistent guides.',
@@ -72,6 +73,26 @@ export const projects: Project[] = [
     links: [
       { label: 'Source', href: 'https://github.com/lleoparden/vectr' },
       { label: 'Site', href: 'https://lleoparden.github.io/vectr/' },
+    ],
+  },
+  {
+    slug: 'charon',
+    title: 'Charon',
+    year: '2026',
+    status: 'Released, free and open source (MIT)',
+    stack: ['Rust', 'GPUI', 'Windows'],
+    summary:
+      'A Windows app that frees up a full C: drive by moving installed programs to another drive without breaking them.',
+    bullets: [
+      'Moves a program folder and leaves an NTFS junction in its place, so shortcuts, updaters and uninstallers keep working. Anything moved goes back with one click.',
+      'Every move copies first, compares each file byte for byte, and only then deletes the original. A journal finishes or undoes a move that a crash cut off.',
+      'Also covers what else fills a drive: a disk analyzer, duplicate finder, junk cleanup, a full uninstaller, startup control, app updates through winget and disk health.',
+      'Ships with an installer and updates itself from GitHub releases, checking each download against its SHA-256.',
+    ],
+    links: [
+      { label: 'Site', href: 'https://lleoparden.github.io/charon/' },
+      { label: 'Download', href: 'https://github.com/lleoparden/charon/releases/latest' },
+      { label: 'Source', href: 'https://github.com/lleoparden/charon' },
     ],
   },
   {

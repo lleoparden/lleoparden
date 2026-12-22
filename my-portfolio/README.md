@@ -4,11 +4,11 @@ My developer portfolio: a React single-page app with a private admin dashboard, 
 
 **Live:** [lleoparden.vercel.app](https://lleoparden.vercel.app)
 
-![Home page](docs/home.png)
+![Home page](docs/home.jpg)
 
 | Projects with combined filters | Command palette |
 |---|---|
-| ![Projects page](docs/projects.png) | ![Command palette](docs/palette.png) |
+| ![Projects page](docs/projects.jpg) | ![Command palette](docs/palette.jpg) |
 
 ## Features
 
@@ -75,4 +75,4 @@ public/projects Project images
 
 ## Images
 
-Project images are real captures of the live sites or the demo video where those exist (Naqsh, Vectr, WAQI). TrustFlow, SONiC-GUI and Local RAG have nothing public to capture, so they use drawn illustrations, labelled as such on each project page.
+Project images are real captures of the live sites or the demo video where those exist (Naqsh, Vectr, Charon). WAQI, TrustFlow, SONiC-GUI and Local RAG use drawn illustrations, labelled as such on each project page.

@@ -10,6 +10,7 @@ import { Badge, BigName, Rail } from '../fx/more';
 import { spot } from '../lib/spot';
 import { profile, projectImages } from '../content';
 import { useContent } from '../lib/content';
+import { useTitle } from '../lib/title';
 
 const EASE = [0.7, 0, 0.2, 1] as const;
 const cairo = () =>
@@ -177,7 +178,7 @@ function Numbers() {
       {stats.map((s, i) => (
         <motion.div
           key={s.l}
-          className="num"
+          className="stat"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-10% 0px' }}
@@ -355,6 +356,7 @@ const SECTIONS = [
 ] as const;
 
 export default function Home() {
+  useTitle();
   return (
     <>
       <Rail items={SECTIONS} />
